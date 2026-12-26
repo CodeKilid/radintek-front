@@ -19,11 +19,21 @@
 .capabilities-title > span:not(.capabilities-heading-dash) { color: #7748ed; }
 .capabilities-heading-dash { width: 40px; height: 3px; margin-inline-end: 8px; border-radius: 2px; background: #bda2ff; }
 
+.capabilities-scroll-track { height: calc(500svh - 24px); margin-top: 48px; }
+.capabilities-stage { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 24px; height: calc(100svh - 24px); }
+
 .capabilities-tabs {
+  flex-shrink: 0;
+  z-index: 15;
+  padding: 14px 12px;
+  border: 1px solid #e6ddf980;
+  border-radius: 32px;
+  background: #f5f2fdef;
+  backdrop-filter: blur(16px);
   display: flex;
   justify-content: center;
   gap: clamp(12px, 1.8vw, 24px);
-  margin-block: 48px 40px;
+  margin: 0;
 }
 
 .capability-tab {
@@ -46,18 +56,23 @@
 
 .capability-tab svg { width: 23px; height: 23px; flex-shrink: 0; color: #9c7ce4; }
 .capability-tab:hover { background: white; border-color: #b79bed; }
-.capability-tab[aria-selected="true"] { border-color: transparent; background: linear-gradient(160deg, #9160ff, #7040e7); color: white; box-shadow: 0 14px 28px -12px #8250e866; }
-.capability-tab[aria-selected="true"] svg { color: white; }
+.capability-tab[aria-current="step"] { border-color: transparent; background: linear-gradient(160deg, #9160ff, #7040e7); color: white; box-shadow: 0 14px 28px -12px #8250e866; }
+.capability-tab[aria-current="step"] svg { color: white; }
 
-.capability-panel:not([hidden]) {
+.capability-panel {
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: none;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  overflow: hidden;
+  overflow-y: auto;
   border: 2px solid #ece5fa;
   border-radius: 36px;
   background: #ffffffdb;
   box-shadow: 0 20px 50px -30px #a386db50;
 }
+
+.capability-panel::-webkit-scrollbar { display: none; }
 
 .capability-content { display: flex; flex-direction: column; min-width: 0; padding: 36px 32px 32px; }
 .capability-eyebrow { color: #7748ed; font-size: 19px; font-weight: 800; }
@@ -89,10 +104,14 @@
   .capabilities { padding-block: 12px 64px; }
   .capabilities-title { gap: 8px; font-size: clamp(25px, 5.3vw, 36px); letter-spacing: -.6px; }
   .capabilities-heading-dash { width: 22px; margin-inline-end: 2px; }
-  .capabilities-tabs { flex-wrap: wrap; gap: 10px; margin-block: 28px; }
-  .capability-tab { flex: 0 1 auto; min-height: 44px; padding: 8px 18px; font-size: 15px; gap: 8px; }
+  .capabilities-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 10px 8px; border-radius: 24px; }
+  .capability-tab { grid-column: span 2; }
+  .capability-tab:nth-last-child(-n + 2) { grid-column: span 3; }
+  .capabilities-scroll-track { margin-top: 28px; }
+  .capabilities-stage { gap: 16px; }
+  .capability-tab { flex: 0 1 auto; min-height: 44px; padding: 8px 6px; font-size: 13px; gap: 6px; }
   .capability-tab svg { width: 19px; height: 19px; }
-  .capability-panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); border-radius: 26px; }
+  .capability-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content; border-radius: 26px; }
   .capability-content { padding: 26px 22px; }
   .capability-eyebrow { font-size: 16px; }
   .capability-content h3 { font-size: clamp(24px, 5.6vw, 32px); }

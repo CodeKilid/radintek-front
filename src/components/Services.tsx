@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "../copy";
 import { Icon } from "./Icon";
 import "./Services.css";
@@ -164,6 +164,9 @@ const capabilities = [
 type CapabilityId = (typeof capabilities)[number]["id"];
 
 function CapabilityArtwork({ id }: { id: CapabilityId }) {
+  const artworkId = useId();
+  const glassId = `${artworkId}-glass`;
+  const strokeId = `${artworkId}-stroke`;
   return (
     <svg
       className="capability-artwork"
@@ -173,7 +176,7 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
     >
       <defs>
         <linearGradient
-          id="capability-glass"
+          id={glassId}
           x1="100"
           y1="70"
           x2="400"
@@ -184,7 +187,7 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
           <stop offset="1" stopColor="#c7b2ff" stopOpacity=".25" />
         </linearGradient>
         <linearGradient
-          id="capability-stroke"
+          id={strokeId}
           x1="130"
           y1="150"
           x2="440"
@@ -220,7 +223,7 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
         height="204"
         rx="20"
         transform="rotate(-13 266 274)"
-        fill="url(#capability-glass)"
+        fill={`url(#${glassId})`}
         stroke="#bda0ff"
         strokeWidth="2"
       />
@@ -231,7 +234,7 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
         height="177"
         rx="20"
         transform="rotate(9 295 233)"
-        fill="url(#capability-glass)"
+        fill={`url(#${glassId})`}
         stroke="#d3bdff"
         strokeWidth="2"
       />
@@ -243,7 +246,7 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
             width="142"
             height="260"
             rx="26"
-            fill="url(#capability-glass)"
+            fill={`url(#${glassId})`}
           />
           <path d="M262 113h48m-35 224h22" strokeLinecap="round" />
           <rect x="232" y="146" width="108" height="72" rx="12" />
@@ -257,7 +260,7 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
             width="264"
             height="137"
             rx="17"
-            fill="url(#capability-glass)"
+            fill={`url(#${glassId})`}
             stroke="#8757f8"
             strokeWidth="2.3"
           />
@@ -306,8 +309,8 @@ function CapabilityArtwork({ id }: { id: CapabilityId }) {
         height="130"
         rx="23"
         transform="rotate(11 358 340)"
-        fill="url(#capability-glass)"
-        stroke="url(#capability-stroke)"
+        fill={`url(#${glassId})`}
+        stroke={`url(#${strokeId})`}
         strokeWidth="2"
       />
       <circle
@@ -331,12 +334,62 @@ export function Services({
   onStartProject: () => void;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const navigationRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const active = capabilities[activeIndex];
   const content = active[locale];
   const isPersian = locale === "fa";
 
-  function handleTabKey(event: KeyboardEvent<HTMLDivElement>) {
-    let next = activeIndex;
+  useEffect(() => {
+    let frame = 0;
+    function updateActiveSkill() {
+      frame = 0;
+      const track = trackRef.current;
+      const stage = stageRef.current;
+      if (!track || !stage) return;
+      const travel = track.offsetHeight - stage.offsetHeight;
+      const progress = travel > 0 ? (12 - track.getBoundingClientRect().top) / travel : 0;
+      const next = Math.round(Math.max(0, Math.min(1, progress)) * (capabilities.length - 1));
+      setActiveIndex(next);
+    }
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateActiveSkill);
+    }
+    const observer = new ResizeObserver(scheduleUpdate);
+    if (trackRef.current) observer.observe(trackRef.current);
+    if (stageRef.current) observer.observe(stageRef.current);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    scheduleUpdate();
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [activeIndex]);
+
+  function scrollToSkill(index: number) {
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    if (!track || !stage) return;
+    const travel = track.offsetHeight - stage.offsetHeight;
+    window.scrollTo({
+      top: track.getBoundingClientRect().top + window.scrollY - 12 + travel * index / (capabilities.length - 1),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
+  function handleNavigationKey(event: KeyboardEvent<HTMLElement>) {
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".capability-tab"));
+    let next = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (next < 0) return;
     if (event.key === "ArrowRight") next += isPersian ? -1 : 1;
     else if (event.key === "ArrowLeft") next += isPersian ? 1 : -1;
     else if (event.key === "Home") next = 0;
@@ -344,108 +397,53 @@ export function Services({
     else return;
     event.preventDefault();
     next = (next + capabilities.length) % capabilities.length;
-    setActiveIndex(next);
-    event.currentTarget
-      .querySelectorAll<HTMLButtonElement>('[role="tab"]')
-      [next]?.focus();
+    buttons[next]?.focus({ preventScroll: true });
+    scrollToSkill(next);
   }
 
   return (
-    <section
-      id="services"
-      className="capabilities"
-      aria-labelledby="capabilities-title"
-    >
+    <section id="services" className="capabilities" aria-labelledby="capabilities-title">
       <h2 id="capabilities-title" className="capabilities-title">
         <span className="capabilities-heading-dash" aria-hidden="true" />
-        {isPersian ? (
-          <>
-            توانمندی‌های <span>رادین‌تک</span>
-          </>
-        ) : (
-          <>
-            Code Kilid <span>capabilities</span>
-          </>
-        )}
+        {isPersian ? <>توانمندی‌های <span>رادین‌تک</span></> : <>Code Kilid <span>capabilities</span></>}
       </h2>
 
-      <div
-        className="capabilities-tabs"
-        role="tablist"
-        aria-label={isPersian ? "خدمات کدکلید" : "Code Kilid services"}
-        onKeyDown={handleTabKey}
-      >
-        {capabilities.map((capability, index) => (
-          <button
-            key={capability.id}
-            id={`capability-tab-${capability.id}`}
-            type="button"
-            role="tab"
-            aria-selected={activeIndex === index}
-            aria-controls={`capability-panel-${capability.id}`}
-            tabIndex={activeIndex === index ? 0 : -1}
-            onClick={() => setActiveIndex(index)}
-            className="capability-tab"
-          >
-            <Icon name={capability.icon} />
-            {capability[locale].tab}
-          </button>
-        ))}
-      </div>
+      <div ref={trackRef} className="capabilities-scroll-track">
+        <div ref={stageRef} className="capabilities-stage">
+          <nav ref={navigationRef} className="capabilities-tabs" aria-label={isPersian ? "خدمات کدکلید" : "Code Kilid services"} onKeyDown={handleNavigationKey}>
+            {capabilities.map((capability, index) => (
+              <button key={capability.id} id={`capability-tab-${capability.id}`} type="button" aria-current={activeIndex === index ? "step" : undefined} aria-controls="capability-panel" onClick={() => scrollToSkill(index)} className="capability-tab">
+                <Icon name={capability.icon} />
+                {capability[locale].tab}
+              </button>
+            ))}
+          </nav>
 
-      {capabilities.map((capability, index) => (
-        <div
-          key={capability.id}
-          id={`capability-panel-${capability.id}`}
-          role="tabpanel"
-          aria-labelledby={`capability-tab-${capability.id}`}
-          hidden={activeIndex !== index}
-          tabIndex={0}
-          className="capability-panel"
-        >
-          {activeIndex === index && (
-            <>
-              <div className="capability-content">
-                <p className="capability-eyebrow">{content.eyebrow}</p>
-                <h3>{content.title}</h3>
-                <p className="capability-description">{content.description}</p>
-                <ul className="capability-points">
-                  {content.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
+          <section ref={panelRef} id="capability-panel" aria-labelledby="capability-title" tabIndex={0} className="capability-panel" data-skill={active.id}>
+            <div className="capability-content">
+              <p className="capability-eyebrow">{content.eyebrow}</p>
+              <h3 id="capability-title">{content.title}</h3>
+              <p className="capability-description">{content.description}</p>
+              <ul className="capability-points">
+                {content.points.map(point => <li key={point}>{point}</li>)}
+              </ul>
+              <div className="capability-footer">
+                <ul className="capability-technologies" aria-label={isPersian ? "فناوری‌ها" : "Technologies"}>
+                  {active.technologies.map(technology => <li key={technology}><bdi>{technology}</bdi></li>)}
                 </ul>
-                <div className="capability-footer">
-                  <ul
-                    className="capability-technologies"
-                    aria-label={isPersian ? "فناوری‌ها" : "Technologies"}
-                  >
-                    {active.technologies.map((technology) => (
-                      <li key={technology}>
-                        <bdi>{technology}</bdi>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    className="capability-start"
-                    onClick={onStartProject}
-                  >
-                    <Icon name="arrow" />
-                    {isPersian ? "شروع پروژه" : "Start a project"}
-                  </button>
-                </div>
+                <button type="button" className="capability-start" onClick={onStartProject}>
+                  <Icon name="arrow" />
+                  {isPersian ? "شروع پروژه" : "Start a project"}
+                </button>
               </div>
-              <div className="capability-visual">
-                <span className="capability-blueprint-label">
-                  <span aria-hidden="true" />
-                  {content.map}
-                </span>
-                <CapabilityArtwork id={active.id} />
-              </div>
-            </>
-          )}
+            </div>
+            <div className="capability-visual">
+              <span className="capability-blueprint-label"><span aria-hidden="true" />{content.map}</span>
+              <CapabilityArtwork id={active.id} />
+            </div>
+          </section>
         </div>
-      ))}
+      </div>
     </section>
   );
 }

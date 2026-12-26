@@ -96,7 +96,47 @@
   }
 }
 
+@property --lighthouse-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .lighthouse-card {
+    animation: hero-card-float 5.2s ease-in-out var(--card-float-delay, 0s) infinite,
+      lighthouse-rise 8s ease-out infinite;
+  }
+
+  .lighthouse-score {
+    counter-reset: lighthouse-score calc(var(--lighthouse-progress) * 98);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lighthouse-score > span {
+    display: none;
+  }
+
+  .lighthouse-score::before {
+    content: counter(lighthouse-score);
+  }
+
+  .lighthouse-bar {
+    scale: 1 var(--lighthouse-progress);
+  }
+
+  .terminal-command {
+    animation: terminal-type 8s steps(21, end) infinite;
+  }
+
+  .terminal-output {
+    animation: terminal-print 8s steps(3, end) infinite;
+  }
+
+  .hero-card:not(.lighthouse-card) {
+    animation: hero-card-float 5.2s ease-in-out var(--card-float-delay, 0s) infinite;
+  }
+
   .robot-ring-outer {
     animation: robot-ring-outer 8s ease-in-out infinite;
   }
@@ -117,6 +157,26 @@
   .robot-eye {
     animation: robot-blink 6.4s ease-in-out infinite;
   }
+}
+
+@keyframes lighthouse-rise {
+  0%, 6%, 100% { --lighthouse-progress: 0; }
+  31%, 97% { --lighthouse-progress: 1; }
+}
+
+@keyframes terminal-type {
+  0%, 6%, 96%, 100% { clip-path: inset(0 100% 0 0); }
+  28%, 94% { clip-path: inset(0); }
+}
+
+@keyframes terminal-print {
+  0%, 34%, 96%, 100% { clip-path: inset(0 0 100% 0); }
+  60%, 94% { clip-path: inset(0); }
+}
+
+@keyframes hero-card-float {
+  0%, 100% { translate: 0 -4px; }
+  50% { translate: 0 4px; }
 }
 
 @keyframes robot-ring-outer {

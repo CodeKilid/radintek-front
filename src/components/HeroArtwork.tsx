@@ -1,6 +1,6 @@
 import { HeroRobot } from './HeroRobot'
 
-const card = 'absolute z-10 hidden rounded-[clamp(8px,1.8cqw,16px)] border border-white/95 bg-white/85 text-start shadow-card sm:block'
+const card = 'hero-card absolute z-10 hidden rounded-[clamp(8px,1.8cqw,16px)] border border-white/95 bg-white/85 text-start shadow-card sm:block'
 const caption = 'font-mono text-[clamp(7px,1.16cqw,11px)] font-medium tracking-wide text-[#6555a0]'
 
 // Each line starts on the orbit and reaches the nearest edge of its card.
@@ -61,36 +61,38 @@ export function HeroArtwork() {
           <span className="text-muted">webso ~ zsh</span>
         </div>
         <div className="p-[1.4cqw]">
-          <p>$ webso deploy <span className="text-[#6555a0]">--prod</span></p>
-          <p><span className="text-emerald-700">✓</span> build &nbsp; 2.1s</p>
-          <p><span className="text-emerald-700">✓</span> pwa · seo ready</p>
-          <p><span className="text-emerald-700">✓</span> live → webso.ir</p>
+          <p><span className="terminal-command inline-block whitespace-nowrap">$ webso deploy <span className="text-[#6555a0]">--prod</span></span></p>
+          <div className="terminal-output">
+            <p><span className="text-emerald-700">✓</span> build &nbsp; 2.1s</p>
+            <p><span className="text-emerald-700">✓</span> pwa · seo ready</p>
+            <p><span className="text-emerald-700">✓</span> live → webso.ir</p>
+          </div>
         </div>
       </div>
 
-      <div className={`${card} top-[4%] right-[1.5%] w-[19.5%] p-[1.65cqw]`}>
+      <div className={`${card} lighthouse-card top-[4%] right-[1.5%] w-[19.5%] p-[1.65cqw] [--card-float-delay:-1.3s]`}>
         <div className="flex items-center justify-between gap-1">
           <span className={caption}>LIGHTHOUSE</span>
           <StatusDot />
         </div>
-        <p className="mt-[.75cqw] text-right font-[system-ui] text-[clamp(14px,3.2cqw,29px)] leading-none font-extrabold text-[#7952e9]">98/100</p>
+        <p className="lighthouse-score mt-[.75cqw] text-right font-[system-ui] text-[clamp(14px,3.2cqw,29px)] leading-none font-extrabold text-[#7952e9]"><span>98</span>/100</p>
         <div className="mt-[.7cqw] flex h-[2.4cqw] items-end gap-[.32cqw]">
           {[30, 42, 48, 65, 55, 100].map((height) => (
-            <span key={height} className="w-[1cqw] rounded-t-[2px] bg-linear-to-b from-[#a18aff] to-[#6847e7]" style={{ height: `${height}%` }} />
+            <span key={height} className="lighthouse-bar w-[1cqw] origin-bottom rounded-t-[2px] bg-linear-to-b from-[#a18aff] to-[#6847e7]" style={{ height: `${height}%` }} />
           ))}
         </div>
       </div>
 
-      <div className={`${card} top-[63%] left-[5%] w-[20%] p-[1.55cqw]`}>
+      <div className={`${card} top-[63%] left-[5%] w-[20%] p-[1.55cqw] [--card-float-delay:-2.6s]`}>
         <div className="flex items-center justify-between gap-1">
           <span className={caption}>ROOYI · AI AGENT</span>
           <StatusDot />
         </div>
-        <p dir="rtl" lang="fa" className="mt-[.65cqw] text-start text-[clamp(8px,1.5cqw,14px)] font-extrabold">«سلام! پروژه‌ت چیه؟»</p>
+        <p dir="rtl" lang="fa" className="mt-[.65cqw] text-start text-[clamp(8px,1.5cqw,14px)] font-extrabold">به زودی</p>
         <p dir="rtl" lang="fa" className="mt-[.3cqw] text-start text-[clamp(7px,1.02cqw,10px)] text-muted">دستیار هوشمند وبسو</p>
       </div>
 
-      <div className={`${card} top-[62%] right-[6.5%] w-[19.5%] p-[1.55cqw]`}>
+      <div className={`${card} top-[62%] right-[6.5%] w-[19.5%] p-[1.55cqw] [--card-float-delay:-3.9s]`}>
         <div className={`${caption} flex justify-between gap-1`}><span>SHIPPED</span><span>2019–26</span></div>
         <p dir="rtl" lang="fa" className="mt-[.75cqw] text-start text-[clamp(14px,2.9cqw,27px)] leading-none font-extrabold text-[#7952e9]">۸۲+</p>
         <p dir="rtl" lang="fa" className="mt-[.65cqw] text-start text-[clamp(7px,1.02cqw,10px)] text-muted">پروژه‌ی تکمیل‌شده</p>

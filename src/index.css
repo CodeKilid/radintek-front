@@ -218,6 +218,14 @@
   .process-slide {
     animation: process-slide-in 260ms ease-out both;
   }
+
+  .process-message {
+    animation: process-slide-in 300ms ease-out both paused;
+  }
+
+  .process-conversation[data-playing="true"] .process-message {
+    animation-play-state: running;
+  }
 }
 
 @keyframes process-slide-in {

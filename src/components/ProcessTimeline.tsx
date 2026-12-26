@@ -4,6 +4,17 @@ import { ProcessIllustration } from './ProcessIllustration'
 
 const numberLabel = (index: number) => String(index + 1).padStart(2, '0')
 
+function getScrollMetrics(section: HTMLElement, panel: HTMLDivElement) {
+  const panelStyle = getComputedStyle(panel)
+  if (panelStyle.position !== 'sticky') return
+
+  const { top, height } = section.getBoundingClientRect()
+  return {
+    distance: parseFloat(panelStyle.top) - top,
+    travel: Math.max(1, height - panel.offsetHeight),
+  }
+}
+
 function ProcessSlide({ labels, stage }: { labels: SiteCopy['process']; stage: number }) {
   const { headline, description } = labels.steps[stage]
 
@@ -39,13 +50,10 @@ export function ProcessTimeline({ labels }: { labels: SiteCopy['process'] }) {
 
     function update() {
       if (!section || !panel) return
-      const panelStyle = getComputedStyle(panel)
-      if (panelStyle.position !== 'sticky') return
-
-      const { top, height } = section.getBoundingClientRect()
-      const start = parseFloat(panelStyle.top)
-      const travel = Math.max(1, height - panel.offsetHeight)
-      setProgress(Math.max(0, Math.min(1, (start - top) / travel)))
+      const metrics = getScrollMetrics(section, panel)
+      if (metrics) {
+        setProgress(Math.max(0, Math.min(1, metrics.distance / metrics.travel)))
+      }
     }
 
     function scheduleUpdate() {
@@ -71,18 +79,39 @@ export function ProcessTimeline({ labels }: { labels: SiteCopy['process'] }) {
   const position = progress * labels.steps.length
   const activeStage = Math.min(labels.steps.length - 1, Math.floor(position + 0.001))
 
+  function goToStage(index: number) {
+    const section = sectionRef.current
+    const panel = panelRef.current
+    if (!section || !panel) return
+
+    const metrics = getScrollMetrics(section, panel)
+    if (!metrics) return
+
+    const target = metrics.travel * ((index + 0.5) / labels.steps.length)
+    window.scrollBy({ top: target - metrics.distance, behavior: 'smooth' })
+  }
+
   return (
     <section
       ref={sectionRef}
       aria-label={labels.label}
       className="mx-auto max-w-7xl lg:motion-safe:[@media(min-height:700px)]:min-h-[170svh]"
     >
-      <div className="divide-y divide-brand/15 px-1 pt-6 pb-12 sm:px-4 lg:motion-safe:[@media(min-height:700px)]:hidden">
-        {labels.steps.map(({ title }, index) => (
-          <div key={title} className="py-9">
-            <ProcessSlide labels={labels} stage={index} />
-          </div>
-        ))}
+      <div className="px-1 pt-6 pb-12 sm:px-4 lg:motion-safe:[@media(min-height:700px)]:hidden">
+        <nav aria-label={labels.label} className="grid grid-cols-3 gap-2">
+          {labels.steps.map(({ title }, index) => (
+            <a key={title} href={`#process-step-${index + 1}`} className="grid min-h-11 place-items-center rounded-lg border border-brand/20 px-1.5 text-center text-xs font-bold text-brand hover:bg-brand/5 sm:text-sm">
+              {title}
+            </a>
+          ))}
+        </nav>
+        <div className="divide-y divide-brand/15">
+          {labels.steps.map(({ title }, index) => (
+            <div key={title} id={`process-step-${index + 1}`} tabIndex={-1} className="scroll-mt-24 py-9">
+              <ProcessSlide labels={labels} stage={index} />
+            </div>
+          ))}
+        </div>
       </div>
 
       <div
@@ -99,21 +128,28 @@ export function ProcessTimeline({ labels }: { labels: SiteCopy['process'] }) {
             const fill = Math.max(0, Math.min(1, position - index))
 
             return (
-              <li key={title} aria-current={index === activeStage ? 'step' : undefined} className="relative min-w-0 pe-8 pt-6">
+              <li key={title} className="relative min-w-0">
                 {index < labels.steps.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute start-1.5 top-1.5 h-px w-full bg-brand/20"
+                    className="pointer-events-none absolute start-1.5 top-1.5 h-px w-full bg-brand/20"
                     style={{ '--process-fill': `${fill * 100}%` } as CSSProperties}
                   >
                     <span className="absolute start-0 top-0 h-full w-(--process-fill) bg-brand" />
                   </span>
                 )}
-                <span aria-hidden="true" className={`absolute start-0 top-0 size-3 rounded-full border transition-colors ${reached ? 'border-brand bg-brand ring-4 ring-brand/10' : 'border-brand/25 bg-canvas'}`} />
-                <span aria-hidden="true" dir="ltr" className={`block w-fit font-[system-ui] text-5xl leading-none font-light tabular-nums transition-colors xl:text-6xl ${reached ? 'text-brand' : 'text-[#aaa0bc]'}`}>
-                  {numberLabel(index)}
-                </span>
-                <span className="mt-3 block text-lg font-extrabold">{title}</span>
+                <button
+                  type="button"
+                  aria-current={index === activeStage ? 'step' : undefined}
+                  onClick={() => goToStage(index)}
+                  className="group relative block w-full rounded-lg pe-8 pt-6 text-start hover:text-brand"
+                >
+                  <span aria-hidden="true" className={`absolute start-0 top-0 size-3 rounded-full border transition-colors group-hover:border-brand ${reached ? 'border-brand bg-brand ring-4 ring-brand/10' : 'border-brand/25 bg-canvas'}`} />
+                  <span aria-hidden="true" dir="ltr" className={`block w-fit font-[system-ui] text-5xl leading-none font-light tabular-nums transition-colors group-hover:text-brand xl:text-6xl ${reached ? 'text-brand' : 'text-[#aaa0bc]'}`}>
+                    {numberLabel(index)}
+                  </span>
+                  <span className="mt-3 block text-lg font-extrabold">{title}</span>
+                </button>
               </li>
             )
           })}

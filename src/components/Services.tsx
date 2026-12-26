@@ -349,8 +349,15 @@ export function Services({
       const track = trackRef.current;
       const stage = stageRef.current;
       if (!track || !stage) return;
+      const header = document.querySelector("header");
+      const headerStyle = header ? getComputedStyle(header) : null;
+      const hasPinnedHeader = headerStyle?.position === "sticky" || headerStyle?.position === "fixed";
+      const stageTop = hasPinnedHeader && header
+        ? Math.ceil(header.getBoundingClientRect().height + (parseFloat(headerStyle.top) || 0) + 12)
+        : 12;
+      stage.style.setProperty("--capability-stage-top", `${stageTop}px`);
       const travel = track.offsetHeight - stage.offsetHeight;
-      const progress = travel > 0 ? (12 - track.getBoundingClientRect().top) / travel : 0;
+      const progress = travel > 0 ? (stageTop - track.getBoundingClientRect().top) / travel : 0;
       const next = Math.round(Math.max(0, Math.min(1, progress)) * (capabilities.length - 1));
       setActiveIndex(next);
     }
@@ -360,6 +367,8 @@ export function Services({
     const observer = new ResizeObserver(scheduleUpdate);
     if (trackRef.current) observer.observe(trackRef.current);
     if (stageRef.current) observer.observe(stageRef.current);
+    const header = document.querySelector("header");
+    if (header) observer.observe(header);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     scheduleUpdate();
@@ -381,7 +390,7 @@ export function Services({
     if (!track || !stage) return;
     const travel = track.offsetHeight - stage.offsetHeight;
     window.scrollTo({
-      top: track.getBoundingClientRect().top + window.scrollY - 12 + travel * index / (capabilities.length - 1),
+      top: track.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top) + travel * index / (capabilities.length - 1),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
@@ -390,7 +399,9 @@ export function Services({
     const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".capability-tab"));
     let next = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (next < 0) return;
-    if (event.key === "ArrowRight") next += isPersian ? -1 : 1;
+    if (event.key === "ArrowDown") next += 1;
+    else if (event.key === "ArrowUp") next -= 1;
+    else if (event.key === "ArrowRight") next += isPersian ? -1 : 1;
     else if (event.key === "ArrowLeft") next += isPersian ? 1 : -1;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = capabilities.length - 1;
@@ -414,7 +425,7 @@ export function Services({
             {capabilities.map((capability, index) => (
               <button key={capability.id} id={`capability-tab-${capability.id}`} type="button" aria-current={activeIndex === index ? "step" : undefined} aria-controls="capability-panel" onClick={() => scrollToSkill(index)} className="capability-tab">
                 <Icon name={capability.icon} />
-                {capability[locale].tab}
+                <span className="capability-tab-label">{capability[locale].tab}</span>
               </button>
             ))}
           </nav>

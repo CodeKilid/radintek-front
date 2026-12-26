@@ -4,6 +4,7 @@ import { Hero } from './components/Hero'
 import { Icon } from './components/Icon'
 import { SiteHeader } from './components/SiteHeader'
 import { SelectedWorks } from './components/SelectedWorks'
+import { Services } from './components/Services'
 import { copy, type Locale, type Panel } from './copy'
 
 function App() {
@@ -13,8 +14,8 @@ function App() {
   const labels = copy[locale]
 
   function openPanel(nextPanel: Panel) {
-    if (nextPanel === 'work') {
-      document.getElementById('selected-works')?.scrollIntoView({ behavior: 'smooth' })
+    if (nextPanel === 'work' || nextPanel === 'services') {
+      document.getElementById(nextPanel === 'work' ? 'selected-works' : 'services')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       return
     }
     setPanel(nextPanel)
@@ -34,6 +35,7 @@ function App() {
       <main>
         <Hero labels={labels} onOpenPanel={openPanel} />
         <SelectedWorks locale={locale} onContact={() => openPanel('contact')} />
+        <Services locale={locale} onStartProject={() => openPanel('contact')} />
       </main>
       <ChatWidget labels={labels} onOpenPanel={openPanel} />
 

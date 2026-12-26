@@ -103,6 +103,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .project-ticker {
+    animation: project-ticker 28s linear infinite;
+  }
+
+  .project-ticker:hover {
+    animation-play-state: paused;
+  }
+
   .lighthouse-card {
     animation: hero-card-float 5.2s ease-in-out var(--card-float-delay, 0s) infinite,
       lighthouse-rise 8s ease-out infinite;
@@ -157,6 +165,10 @@
   .robot-eye {
     animation: robot-blink 6.4s ease-in-out infinite;
   }
+}
+
+@keyframes project-ticker {
+  to { translate: -50% 0; }
 }
 
 @keyframes lighthouse-rise {

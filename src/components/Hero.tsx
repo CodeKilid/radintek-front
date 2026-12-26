@@ -1,6 +1,9 @@
 import type { Panel, SiteCopy } from '../copy'
 import { HeroArtwork } from './HeroArtwork'
 import { Icon } from './Icon'
+import { StudioStack } from './StudioStack'
+
+const headlineAccent = 'bg-linear-to-bl from-[#9275fb] to-[#5336db] bg-clip-text text-transparent'
 
 export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (panel: Panel) => void }) {
   return (
@@ -13,15 +16,18 @@ export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (
         </div>
 
         <h1 id="hero-title" className="mt-4 text-balance text-[clamp(1.75rem,8.5cqw,3rem)] leading-[1.12] font-extrabold sm:text-[clamp(2.5rem,6.6cqw,3.25rem)] lg:text-[5.3cqw] xl:[@media(max-height:780px)]:mt-3">
-          <span className="block">{labels.firstLine}</span>
           <span className="block">
+            <span className={headlineAccent}>{labels.brand}</span>{labels.firstLine}
+          </span>{' '}
+          <span className="mt-1 block">
             {labels.secondStart}{' '}
-            <span className="bg-linear-to-bl from-[#9275fb] to-[#5336db] bg-clip-text text-transparent">{labels.highlight}</span>{' '}
-            {labels.secondEnd}
+            <span className={headlineAccent}>{labels.highlight}</span>
           </span>
         </h1>
 
-        <p className="mt-4 max-w-md px-2 text-sm leading-relaxed text-muted xl:max-w-xl xl:text-base xl:[@media(max-height:780px)]:mt-3">{labels.description}</p>
+        <p className="mt-4 max-w-md px-2 text-sm leading-relaxed text-muted xl:max-w-xl xl:text-base xl:[@media(max-height:780px)]:mt-3">
+          {labels.description}
+        </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 xl:gap-3 xl:[@media(max-height:780px)]:mt-3">
           <button type="button" onClick={() => onOpenPanel('contact')} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[9px] bg-linear-to-b from-[#8269f3] to-[#563adf] px-4 text-xs font-bold text-white shadow-[0_8px_15px_-6px_#6543efaa] hover:brightness-110 xl:min-h-12 xl:px-6 xl:text-sm 2xl:min-h-[3.25rem] 2xl:px-7">
@@ -35,6 +41,7 @@ export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (
 
         <HeroArtwork />
       </section>
+      <StudioStack />
     </main>
   )
 }

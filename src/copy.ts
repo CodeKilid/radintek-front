@@ -3,12 +3,12 @@ export type Locale = "fa" | "en";
 
 export const copy = {
   fa: {
-    firstLine: "محصول دیجیتالی که",
-    secondStart: "مشتری",
-    highlight: "عاشقش",
-    secondEnd: "می‌شود",
+    brand: "رادین تک",
+    firstLine: "، از ایده تا",
+    secondStart: "محصولی",
+    highlight: "ماندگار.",
     description:
-      "طراحی سایت، فروشگاه اینترنتی، اپلیکیشن و وب‌اپ، با رویی کنارت، از ایده تا اجرا.",
+      "طراحی سایت، فروشگاه اینترنتی، اپلیکیشن و وب‌اپ، همراه با راهکارهای هوش مصنوعی و بلاکچین، از ایده تا اجرا.",
     booking: "رزرو جلسه‌ی رایگان",
     start: "شروع پروژه",
     language: "Switch to English",
@@ -33,12 +33,12 @@ export const copy = {
     },
   },
   en: {
-    firstLine: "Digital products",
-    secondStart: "your customers",
-    highlight: "fall in love",
-    secondEnd: "with",
+    brand: "Radin Tek",
+    firstLine: ", from idea",
+    secondStart: "to a product",
+    highlight: "built to last.",
     description:
-      "Websites, online stores, apps, and web apps. Rooyi is by your side from idea to launch.",
+      "Websites, online stores, apps, and web apps, with AI and blockchain solutions from idea to launch.",
     booking: "Book a free call",
     start: "Start a project",
     language: "تغییر زبان به فارسی",

@@ -20,7 +20,7 @@
 .capabilities-heading-dash { width: 40px; height: 3px; margin-inline-end: 8px; border-radius: 2px; background: #bda2ff; }
 
 .capabilities-scroll-track { height: calc(500svh - 24px); margin-top: 48px; }
-.capabilities-stage { position: sticky; top: var(--capability-stage-top, 12px); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; height: calc(100svh - var(--capability-stage-top, 12px) - 12px); }
+.capabilities-stage { position: sticky; top: var(--capability-stage-top, 12px); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; height: calc(90svh - var(--capability-stage-top, 12px) - 12px); }
 
 .capabilities-tabs {
   align-self: center;

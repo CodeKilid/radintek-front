@@ -22,7 +22,7 @@ export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (
           </span>{' '}
           <span className="mt-1 block">
             {labels.secondStart}{' '}
-            <span className={headlineAccent}>{labels.highlight}</span>
+            <span className={headlineAccent}>{labels.highlight}</span><span className="text-brand">.</span>
           </span>
         </h1>
 

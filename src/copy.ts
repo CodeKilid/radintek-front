@@ -6,7 +6,7 @@ export const copy = {
     brand: "رادین تک",
     firstLine: "، از ایده تا",
     secondStart: "محصولی",
-    highlight: "ماندگار.",
+    highlight: "ماندگار",
     description:
       "طراحی سایت، فروشگاه اینترنتی، اپلیکیشن و وب‌اپ، همراه با راهکارهای هوش مصنوعی و بلاکچین، از ایده تا اجرا.",
     booking: "رزرو جلسه‌ی رایگان",
@@ -61,7 +61,7 @@ export const copy = {
     brand: "Radin Tek",
     firstLine: ", from idea",
     secondStart: "to a product",
-    highlight: "built to last.",
+    highlight: "built to last",
     description:
       "Websites, online stores, apps, and web apps, with AI and blockchain solutions from idea to launch.",
     booking: "Book a free call",

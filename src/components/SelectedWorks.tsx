@@ -18,10 +18,10 @@ import estate5 from '../assets/projects/realstate5.png'
 import './SelectedWorks.css'
 
 const projects = [
-  { id: 'kayar', category: 'app', fa: 'کایار', en: 'Kayar', images: [kayar2, kayar1], faDescription: 'پیش‌نمایش طراحی صفحات کایار.', enDescription: 'A preview of the Kayar page designs.' },
+  { id: 'codekilid', category: 'academy', fa: 'دوره‌های کد کلید', en: 'Code Kilid courses', images: [code2, code1], faDescription: 'طراحی صفحات دوره‌های آموزشی کد کلید در دسکتاپ و موبایل.', enDescription: 'Desktop and mobile course page designs for Code Kilid.' },
   { id: 'easy', category: 'app', fa: 'ایزی سورپرایز', en: 'Easy Surprise', images: [easy3, easy1, easy2, easy4], faDescription: 'طراحی صفحات و پنل مدیریت ایزی سورپرایز.', enDescription: 'Page designs and the administration dashboard for Easy Surprise.' },
   { id: 'plako', category: 'app', fa: 'پلاکو؛ دستیار هوشمند املاک', en: 'Plako · Real estate assistant', images: [plako], faDescription: 'رابط گفت‌وگو با دستیار هوشمند املاک پلاکو در مشاورینو.', enDescription: 'The conversational interface for Plako, Moshaverino’s real estate assistant.' },
-  { id: 'codekilid', category: 'academy', fa: 'دوره‌های کد کلید', en: 'Code Kilid courses', images: [code2, code1], faDescription: 'طراحی صفحات دوره‌های آموزشی کد کلید در دسکتاپ و موبایل.', enDescription: 'Desktop and mobile course page designs for Code Kilid.' },
+  { id: 'kayar', category: 'app', fa: 'کایار', en: 'Kayar', images: [kayar2, kayar1], faDescription: 'پیش‌نمایش طراحی صفحات کایار.', enDescription: 'A preview of the Kayar page designs.' },
   { id: 'moshaverino', category: 'app', fa: 'مشاورینو', en: 'Moshaverino', images: [estate5, estate2, estate1, estate4, estate3], faDescription: 'طراحی صفحات و پنل مشاورینو برای مدیریت فایل‌های ملک و درخواست‌های مشتریان.', enDescription: 'Page and dashboard designs for managing property listings and customer requests in Moshaverino.' },
 ] as const
 

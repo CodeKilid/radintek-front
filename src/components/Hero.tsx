@@ -8,7 +8,6 @@ const headlineAccent = 'bg-linear-to-bl from-[#9275fb] to-[#5336db] bg-clip-text
 
 export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (panel: Panel) => void }) {
   return (
-    <main>
       <section aria-labelledby="hero-title" className="flex flex-col items-center pb-8 pt-8 text-center sm:pt-9 xl:pt-10 2xl:pt-12 xl:[@media(max-height:900px)]:pb-2 xl:[@media(780px<height<=900px)]:pt-5 xl:[@media(max-height:780px)]:pt-2">
         <div dir="ltr" lang="en" className="inline-flex items-center gap-1.5 rounded-full bg-white/75 px-2.5 py-1 font-mono text-[8px] font-semibold tracking-[0.07em] text-muted lg:text-[9px] 2xl:px-3 2xl:text-[10px]">
           AI-NATIVE PRODUCT STUDIO

@@ -95,3 +95,49 @@
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .robot-ring-outer {
+    animation: robot-ring-outer 8s ease-in-out infinite;
+  }
+
+  .robot-ring-inner {
+    animation: robot-ring-inner 6.5s ease-in-out infinite;
+  }
+
+  .robot-ring-light {
+    animation: robot-ring-light 5s linear infinite;
+  }
+
+  .robot-ring-light--reverse {
+    animation-direction: reverse;
+    animation-duration: 4s;
+  }
+
+  .robot-eye {
+    animation: robot-blink 6.4s ease-in-out infinite;
+  }
+}
+
+@keyframes robot-ring-outer {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  25% { transform: rotate(11deg) scaleY(.65); }
+  50% { transform: rotate(3deg) scaleY(1.24); }
+  75% { transform: rotate(-8deg) scaleY(.82); }
+}
+
+@keyframes robot-ring-inner {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  25% { transform: rotate(-14deg) scaleY(1.16); }
+  50% { transform: rotate(-3deg) scaleY(.72); }
+  75% { transform: rotate(7deg) scaleY(1.25); }
+}
+
+@keyframes robot-ring-light {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes robot-blink {
+  0%, 29%, 33%, 81%, 85%, 100% { scale: 1 1; }
+  31%, 83% { scale: 1 .08; }
+}

@@ -1,18 +1,12 @@
 import type { SiteCopy } from '../copy'
+import { ProcessWorkflow } from './ProcessWorkflow'
 
 export function ProcessIllustration({ labels, stage }: { labels: SiteCopy['process']; stage: number }) {
   return (
     <div aria-hidden="true" className="relative grid aspect-square w-full max-w-48 shrink-0 place-items-center justify-self-center rounded-full border border-brand/10 bg-radial from-brand/10 to-transparent lg:max-w-72 xl:max-w-80">
       <div className="absolute inset-[8%] rounded-full border border-dashed border-brand/20" />
 
-      {stage === 0 && (
-        <svg viewBox="0 0 232 112" className="relative w-[76%]">
-          <path d="M12 5h91v33a18 18 0 1 1 0 33v33H12A12 12 0 0 1 0 92V17A12 12 0 0 1 12 5Z" fill="#624dc5" />
-          <path d="M103 5h117a12 12 0 0 1 12 12v75a12 12 0 0 1-12 12H103V71a18 18 0 1 0 0-33V5Z" fill="#e1d9fa" />
-          <text x="53" y="55" textAnchor="middle" dominantBaseline="middle" className="fill-white text-sm font-bold">{labels.software}</text>
-          <text x="178" y="55" textAnchor="middle" dominantBaseline="middle" className="fill-ink text-sm font-bold">{labels.business}</text>
-        </svg>
-      )}
+      {stage === 0 && <ProcessWorkflow />}
 
       {stage === 1 && (
         <div dir="ltr" className="relative grid aspect-square w-[84%] grid-cols-2 grid-rows-2 place-items-center gap-[22%]">

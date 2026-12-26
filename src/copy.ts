@@ -19,8 +19,6 @@ export const copy = {
     chatPrompt: "سوالی درباره‌ی پروژه‌ت داری؟",
     process: {
       label: "چرا رادین تک؟",
-      software: "نرم‌افزار",
-      business: "کار شما",
       team: "تیم رادین تک",
       services: ["سایت", "اپلیکیشن", "هوش مصنوعی", "سئو"],
       conversation: ["یک مشکل پیش آمده", "بررسی و برطرف شد ✓", "یک امکان جدید می‌خواهیم", "به نرم‌افزار اضافه شد ✓"],
@@ -74,8 +72,6 @@ export const copy = {
     chatPrompt: "Have a question about your project?",
     process: {
       label: "Why Radin Tek?",
-      software: "Software",
-      business: "Your work",
       team: "Radin Tek team",
       services: ["Web", "Apps", "AI", "SEO"],
       conversation: ["We found an issue", "Investigated and fixed ✓", "We need a new feature", "Added to the software ✓"],

@@ -1,3 +1,4 @@
+import radinLogo from '../assets/radin-logo-128.png'
 import type { Locale, Panel, SiteCopy } from '../copy'
 import { Icon } from './Icon'
 
@@ -13,10 +14,10 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ labels, locale, onToggleLocale, onOpenPanel }: SiteHeaderProps) {
   return (
-    <header className="relative z-20 mt-2.5 grid min-h-12 grid-cols-[auto_1fr] items-center gap-2 rounded-full border border-white bg-white/90 px-2.5 shadow-navbar sm:px-3.5 lg:grid-cols-[1fr_auto_1fr] lg:min-h-14 lg:px-4 xl:min-h-16 xl:px-5 2xl:min-h-[4.5rem] 2xl:px-6">
-      <a href="./" dir="ltr" aria-label="Webso" className="inline-flex items-center gap-1.5 justify-self-start leading-none text-[#151319]">
-        <span className="text-[15px] font-extrabold tracking-[-0.06em] xl:text-lg 2xl:text-xl">webso.</span>
-        <span aria-hidden="true" className="grid size-[19px] place-items-center rounded-[5px] border border-current text-xs font-extrabold xl:size-6 xl:text-sm 2xl:size-7">W</span>
+    <header className="sticky top-2.5 z-20 mt-2.5 grid min-h-12 grid-cols-[auto_1fr] items-center gap-2 rounded-full border border-white/80 bg-white/50 px-2.5 shadow-navbar backdrop-blur-[40px] sm:px-3.5 lg:grid-cols-[1fr_auto_1fr] lg:min-h-14 lg:px-4 xl:min-h-16 xl:px-5 2xl:min-h-[4.5rem] 2xl:px-6">
+      <a href="./" dir="rtl" lang="fa" className="inline-flex h-9 items-center gap-1.5 justify-self-start whitespace-nowrap rounded-full border border-ink/10 bg-white/70 px-2 text-xs leading-none font-extrabold text-[#151c30] hover:bg-white min-[375px]:h-[46px] min-[375px]:gap-2.5 min-[375px]:px-4 min-[375px]:text-[15px]">
+        <img src={radinLogo} alt="" width="24" height="24" className="size-[18px] shrink-0 rounded-[5px] min-[375px]:size-6" />
+        <span>رادین تک</span>
       </a>
 
       <nav className="hidden items-center gap-4 lg:flex lg:gap-6 xl:gap-8 2xl:gap-10" aria-label={labels.menu}>

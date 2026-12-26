@@ -5,6 +5,7 @@ export function StudioStack() {
   return (
     <div className="mx-auto max-w-7xl pb-6">
       <section
+        id="studio-stack"
         dir="ltr"
         lang="en"
         aria-labelledby="stack-title"
@@ -18,7 +19,7 @@ export function StudioStack() {
         </ul>
       </section>
 
-      <section lang="fa" aria-label="نمونه کار" className="border-b border-brand/15">
+      <section id="project-ticker" lang="fa" aria-label="نمونه کار" className="border-b border-brand/15">
         <div dir="ltr" className="@container overflow-hidden mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
           <div className="project-ticker flex w-max items-center py-5 sm:py-7">
             {[0, 1].map((copy) => (

@@ -5,6 +5,8 @@ import { Icon } from './components/Icon'
 import { SiteHeader } from './components/SiteHeader'
 import { SelectedWorks } from './components/SelectedWorks'
 import { Services } from './components/Services'
+import { SectionIndex } from './components/SectionIndex'
+import { ProjectConfigurator } from './components/ProjectConfigurator'
 import { copy, type Locale, type Panel } from './copy'
 
 function App() {
@@ -14,8 +16,12 @@ function App() {
   const labels = copy[locale]
 
   function openPanel(nextPanel: Panel) {
-    if (nextPanel === 'work' || nextPanel === 'services') {
-      document.getElementById(nextPanel === 'work' ? 'selected-works' : 'services')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    if (nextPanel === 'work' || nextPanel === 'services' || nextPanel === 'contact') {
+      const sectionId = nextPanel === 'work' ? 'selected-works' : nextPanel === 'services' ? 'services' : 'project-configurator'
+      const section = document.getElementById(sectionId)
+      const header = document.querySelector('header')
+      const offset = header ? header.getBoundingClientRect().height + (parseFloat(getComputedStyle(header).top) || 0) + 16 : 16
+      if (section) window.scrollTo({ top: Math.max(0, section.getBoundingClientRect().top + window.scrollY - offset), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       return
     }
     setPanel(nextPanel)
@@ -30,12 +36,14 @@ function App() {
   }
 
   return (
-    <div className="@container mx-auto w-[calc(100%-2*var(--page-gutter))] max-w-(--page-max-width) [--page-gutter:clamp(0.75rem,2.1vw,2rem)] [--page-max-width:var(--container-desktop)] lg:[--page-max-width:var(--container-5xl)] xl:[--page-max-width:var(--container-7xl)] 2xl:[--page-max-width:var(--container-desktop)]">
+    <>
+    <div className="@container mx-auto w-[calc(100%-2*var(--page-gutter))] max-w-(--page-max-width) [--page-gutter:clamp(0.75rem,2.1vw,2rem)] [--page-max-width:var(--container-desktop)] lg:[--page-gutter:max(3.5rem,2.1vw)] lg:[--page-max-width:var(--container-5xl)] xl:[--page-max-width:var(--container-7xl)] 2xl:[--page-max-width:var(--container-desktop)]">
       <SiteHeader labels={labels} locale={locale} onToggleLocale={toggleLocale} onOpenPanel={openPanel} />
       <main>
         <Hero labels={labels} onOpenPanel={openPanel} />
         <SelectedWorks locale={locale} onContact={() => openPanel('contact')} />
         <Services locale={locale} onStartProject={() => openPanel('contact')} />
+        <ProjectConfigurator locale={locale} onRequireLogin={() => openPanel('login')} />
       </main>
       <ChatWidget labels={labels} onOpenPanel={openPanel} />
 
@@ -51,6 +59,8 @@ function App() {
         <p className="mt-3 leading-relaxed text-muted">{labels.panels[panel]}</p>
       </dialog>
     </div>
+    <SectionIndex locale={locale} />
+    </>
   )
 }
 

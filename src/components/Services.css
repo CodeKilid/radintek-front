@@ -20,10 +20,13 @@
 .capabilities-heading-dash { width: 40px; height: 3px; margin-inline-end: 8px; border-radius: 2px; background: #bda2ff; }
 
 .capabilities-scroll-track { height: calc(500svh - 24px); margin-top: 48px; }
-.capabilities-stage { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 24px; height: calc(100svh - 24px); }
+.capabilities-stage { position: sticky; top: var(--capability-stage-top, 12px); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; height: calc(90svh - var(--capability-stage-top, 12px) - 12px); }
 
 .capabilities-tabs {
-  flex-shrink: 0;
+  align-self: center;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
   z-index: 15;
   padding: 14px 12px;
   border: 1px solid #e6ddf980;
@@ -31,24 +34,24 @@
   background: #f5f2fdef;
   backdrop-filter: blur(16px);
   display: flex;
-  justify-content: center;
-  gap: clamp(12px, 1.8vw, 24px);
+  flex-direction: column;
+  gap: 12px;
   margin: 0;
 }
 
 .capability-tab {
   display: inline-flex;
-  flex: 0 1 190px;
+  flex: 0 0 auto;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
   min-height: 54px;
-  padding: 10px 24px;
+  padding: 10px 16px;
   border: 1.5px solid #e6ddf9;
-  border-radius: 999px;
+  border-radius: 18px;
   background: #ffffff9e;
   color: #514968;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 700;
   white-space: nowrap;
   transition: background .2s, color .2s, box-shadow .2s;
@@ -62,6 +65,7 @@
 .capability-panel {
   flex: 1;
   min-height: 0;
+  min-width: 0;
   scrollbar-width: none;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -72,7 +76,7 @@
   box-shadow: 0 20px 50px -30px #a386db50;
 }
 
-.capability-panel::-webkit-scrollbar { display: none; }
+.capability-panel::-webkit-scrollbar, .capabilities-tabs::-webkit-scrollbar { display: none; }
 
 .capability-content { display: flex; flex-direction: column; min-width: 0; padding: 36px 32px 32px; }
 .capability-eyebrow { color: #7748ed; font-size: 19px; font-weight: 800; }
@@ -104,15 +108,14 @@
   .capabilities { padding-block: 12px 64px; }
   .capabilities-title { gap: 8px; font-size: clamp(25px, 5.3vw, 36px); letter-spacing: -.6px; }
   .capabilities-heading-dash { width: 22px; margin-inline-end: 2px; }
-  .capabilities-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 10px 8px; border-radius: 24px; }
-  .capability-tab { grid-column: span 2; }
-  .capability-tab:nth-last-child(-n + 2) { grid-column: span 3; }
+  .capabilities-tabs { gap: 8px; margin: 0; padding: 8px 6px; border-radius: 22px; }
   .capabilities-scroll-track { margin-top: 28px; }
-  .capabilities-stage { gap: 16px; }
-  .capability-tab { flex: 0 1 auto; min-height: 44px; padding: 8px 6px; font-size: 13px; gap: 6px; }
+  .capabilities-stage { grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
+  .capability-tab { flex-direction: column; justify-content: center; min-height: 64px; padding: 8px 2px; font-size: 11px; gap: 6px; border-radius: 15px; white-space: normal; }
+  .capability-tab-label { text-align: center; line-height: 1.5; }
   .capability-tab svg { width: 19px; height: 19px; }
   .capability-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content; border-radius: 26px; }
-  .capability-content { padding: 26px 22px; }
+  .capability-content { padding: 24px 18px; }
   .capability-eyebrow { font-size: 16px; }
   .capability-content h3 { font-size: clamp(24px, 5.6vw, 32px); }
   .capability-description { font-size: 15px; }

@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "../copy";
 import { Icon } from "./Icon";
+import { CapabilityArtwork } from "./CapabilityArtwork";
 import "./Services.css";
 
 const capabilities = [
@@ -161,171 +162,6 @@ const capabilities = [
   },
 ] as const;
 
-type CapabilityId = (typeof capabilities)[number]["id"];
-
-function CapabilityArtwork({ id }: { id: CapabilityId }) {
-  const artworkId = useId();
-  const glassId = `${artworkId}-glass`;
-  const strokeId = `${artworkId}-stroke`;
-  return (
-    <svg
-      className="capability-artwork"
-      viewBox="0 0 540 480"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient
-          id={glassId}
-          x1="100"
-          y1="70"
-          x2="400"
-          y2="450"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#fff" stopOpacity=".8" />
-          <stop offset="1" stopColor="#c7b2ff" stopOpacity=".25" />
-        </linearGradient>
-        <linearGradient
-          id={strokeId}
-          x1="130"
-          y1="150"
-          x2="440"
-          y2="430"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#8c60fa" stopOpacity=".7" />
-          <stop offset="1" stopColor="#ad91ff" stopOpacity=".2" />
-        </linearGradient>
-      </defs>
-      <g stroke="#d5c1ff" strokeWidth="1.5" opacity=".55">
-        {Array.from({ length: 9 }, (_, i) => (
-          <path
-            key={i}
-            d={`M${-80 + i * 36} 370l350-190M${40 + i * 36} 480l350-190`}
-          />
-        ))}
-      </g>
-      <circle
-        cx="357"
-        cy="175"
-        r="115"
-        stroke="#c6acff"
-        strokeWidth="1.5"
-        opacity=".65"
-      />
-      <circle cx="288" cy="83" r="5" fill="#a17aff" />
-      <circle cx="471" cy="195" r="5" fill="#a17aff" />
-      <rect
-        x="120"
-        y="172"
-        width="292"
-        height="204"
-        rx="20"
-        transform="rotate(-13 266 274)"
-        fill={`url(#${glassId})`}
-        stroke="#bda0ff"
-        strokeWidth="2"
-      />
-      <rect
-        x="147"
-        y="145"
-        width="296"
-        height="177"
-        rx="20"
-        transform="rotate(9 295 233)"
-        fill={`url(#${glassId})`}
-        stroke="#d3bdff"
-        strokeWidth="2"
-      />
-      {id === "mobile" ? (
-        <g transform="rotate(-10 285 230)" stroke="#8a5cf5" strokeWidth="2.5">
-          <rect
-            x="215"
-            y="96"
-            width="142"
-            height="260"
-            rx="26"
-            fill={`url(#${glassId})`}
-          />
-          <path d="M262 113h48m-35 224h22" strokeLinecap="round" />
-          <rect x="232" y="146" width="108" height="72" rx="12" />
-          <path d="M234 244h103m-103 18h76m-76 18h91" opacity=".6" />
-        </g>
-      ) : (
-        <g transform="rotate(-8 277 200)">
-          <rect
-            x="145"
-            y="125"
-            width="264"
-            height="137"
-            rx="17"
-            fill={`url(#${glassId})`}
-            stroke="#8757f8"
-            strokeWidth="2.3"
-          />
-          <path d="M146 153h261" stroke="#bca1ff" strokeWidth="2" />
-          {[163, 177, 191].map((x) => (
-            <circle key={x} cx={x} cy="139" r="4" fill="#8555ee" />
-          ))}
-          {id === "web" && (
-            <path
-              d="M171 198c30 17 51 24 83 7s50-35 82-21 38 24 47 23"
-              stroke="#a078fc"
-              strokeWidth="2.5"
-            />
-          )}
-          {id === "software" && (
-            <g
-              stroke="#9b70f7"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m241 178-22 22 22 22m74-44 22 22-22 22m-29-53-16 62" />
-            </g>
-          )}
-          {id === "ai" && (
-            <g stroke="#9b70f7" strokeWidth="2">
-              <path d="m278 171 10 20 22 10-22 10-10 21-10-21-22-10 22-10 10-20Z" />
-              <circle cx="223" cy="185" r="4" />
-              <circle cx="331" cy="219" r="4" />
-              <path d="m227 187 20 10m63 7 17 12" />
-            </g>
-          )}
-          {id === "seo" && (
-            <g stroke="#9b70f7" strokeWidth="3" strokeLinecap="round">
-              <path d="M193 231v-25m27 25v-43m27 43v-61" />
-              <circle cx="319" cy="191" r="21" />
-              <path d="m335 207 20 20" />
-            </g>
-          )}
-        </g>
-      )}
-      <rect
-        x="302"
-        y="275"
-        width="112"
-        height="130"
-        rx="23"
-        transform="rotate(11 358 340)"
-        fill={`url(#${glassId})`}
-        stroke={`url(#${strokeId})`}
-        strokeWidth="2"
-      />
-      <circle
-        cx="356"
-        cy="311"
-        r="15"
-        stroke="#bea0ff"
-        strokeWidth="2"
-        opacity=".7"
-      />
-      <circle cx="356" cy="311" r="5" fill="#bea0ff" opacity=".45" />
-    </svg>
-  );
-}
-
 export function Services({
   locale,
   onStartProject,
@@ -349,8 +185,15 @@ export function Services({
       const track = trackRef.current;
       const stage = stageRef.current;
       if (!track || !stage) return;
+      const header = document.querySelector("header");
+      const headerStyle = header ? getComputedStyle(header) : null;
+      const hasPinnedHeader = headerStyle?.position === "sticky" || headerStyle?.position === "fixed";
+      const stageTop = hasPinnedHeader && header
+        ? Math.ceil(header.getBoundingClientRect().height + (parseFloat(headerStyle.top) || 0) + 12)
+        : 12;
+      stage.style.setProperty("--capability-stage-top", `${stageTop}px`);
       const travel = track.offsetHeight - stage.offsetHeight;
-      const progress = travel > 0 ? (12 - track.getBoundingClientRect().top) / travel : 0;
+      const progress = travel > 0 ? (stageTop - track.getBoundingClientRect().top) / travel : 0;
       const next = Math.round(Math.max(0, Math.min(1, progress)) * (capabilities.length - 1));
       setActiveIndex(next);
     }
@@ -360,6 +203,8 @@ export function Services({
     const observer = new ResizeObserver(scheduleUpdate);
     if (trackRef.current) observer.observe(trackRef.current);
     if (stageRef.current) observer.observe(stageRef.current);
+    const header = document.querySelector("header");
+    if (header) observer.observe(header);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     scheduleUpdate();
@@ -381,7 +226,7 @@ export function Services({
     if (!track || !stage) return;
     const travel = track.offsetHeight - stage.offsetHeight;
     window.scrollTo({
-      top: track.getBoundingClientRect().top + window.scrollY - 12 + travel * index / (capabilities.length - 1),
+      top: track.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top) + travel * index / (capabilities.length - 1),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
@@ -390,7 +235,9 @@ export function Services({
     const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".capability-tab"));
     let next = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (next < 0) return;
-    if (event.key === "ArrowRight") next += isPersian ? -1 : 1;
+    if (event.key === "ArrowDown") next += 1;
+    else if (event.key === "ArrowUp") next -= 1;
+    else if (event.key === "ArrowRight") next += isPersian ? -1 : 1;
     else if (event.key === "ArrowLeft") next += isPersian ? 1 : -1;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = capabilities.length - 1;
@@ -414,7 +261,7 @@ export function Services({
             {capabilities.map((capability, index) => (
               <button key={capability.id} id={`capability-tab-${capability.id}`} type="button" aria-current={activeIndex === index ? "step" : undefined} aria-controls="capability-panel" onClick={() => scrollToSkill(index)} className="capability-tab">
                 <Icon name={capability.icon} />
-                {capability[locale].tab}
+                <span className="capability-tab-label">{capability[locale].tab}</span>
               </button>
             ))}
           </nav>
@@ -439,7 +286,7 @@ export function Services({
             </div>
             <div className="capability-visual">
               <span className="capability-blueprint-label"><span aria-hidden="true" />{content.map}</span>
-              <CapabilityArtwork id={active.id} />
+              <CapabilityArtwork key={active.id} id={active.id} />
             </div>
           </section>
         </div>

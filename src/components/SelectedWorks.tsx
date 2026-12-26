@@ -52,7 +52,7 @@ export function SelectedWorks({ locale, onContact }: { locale: Locale; onContact
     <section id="selected-works" aria-labelledby="works-title" className="selected-works">
       <div className="works-heading">
         <div>
-          <p className="works-eyebrow" dir="ltr" lang="en">[ 01 · SELECTED WORK ]</p>
+          <p className="works-eyebrow" dir="ltr" lang="en">[ 05 · SELECTED WORK ]</p>
           <h2 id="works-title">{text.title}<span className="text-brand">.</span></h2>
         </div>
         <a href="#selected-work-grid" className="works-all">{text.all}<Icon name="arrow" className="size-3 rtl:-scale-x-100" /></a>

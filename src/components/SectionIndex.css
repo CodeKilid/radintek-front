@@ -1,0 +1,64 @@
+.section-index { display: none; }
+
+@media (min-width: 1024px) {
+  .section-index {
+    position: fixed;
+    top: 50%;
+    left: clamp(8px, 1.2vw, 24px);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 36px;
+    transform: translateY(-50%);
+  }
+
+  .section-index ol { width: 100%; }
+  .section-index a {
+    position: relative;
+    display: grid;
+    min-height: 30px;
+    place-items: center;
+    border-radius: 6px;
+    color: #777183;
+    font-family: monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+    transition: color .2s;
+  }
+
+  .section-index a:hover,
+  .section-index a[aria-current="location"] { color: var(--color-brand); }
+  .section-index a[aria-current="location"] { font-weight: 700; }
+  .section-index-label {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 6px);
+    padding: 8px 12px;
+    transform: translateY(-50%);
+    border: 1px solid #e6ddf9;
+    border-radius: 10px;
+    background: #fdfbff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .15s, visibility .15s;
+  }
+
+  .section-index a:hover .section-index-label,
+  .section-index a:focus-visible .section-index-label { visibility: visible; opacity: 1; }
+  .section-index-track { width: 1px; height: 150px; margin-top: 16px; background: #dcd7e4; }
+  .section-index-track > span { display: block; width: 100%; height: 100%; transform: scaleY(0); transform-origin: center top; background: var(--color-brand); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-index a, .section-index-label { transition: none; }
+}

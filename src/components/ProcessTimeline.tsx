@@ -93,6 +93,7 @@ export function ProcessTimeline({ labels }: { labels: SiteCopy['process'] }) {
 
   return (
     <section
+      id="process"
       ref={sectionRef}
       aria-label={labels.label}
       className="mx-auto max-w-7xl lg:motion-safe:[@media(min-height:700px)]:min-h-[170svh]"

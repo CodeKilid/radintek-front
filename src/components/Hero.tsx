@@ -2,6 +2,7 @@ import type { Panel, SiteCopy } from '../copy'
 import { HeroArtwork } from './HeroArtwork'
 import { Icon } from './Icon'
 import { StudioStack } from './StudioStack'
+import { ProcessTimeline } from './ProcessTimeline'
 
 const headlineAccent = 'bg-linear-to-bl from-[#9275fb] to-[#5336db] bg-clip-text text-transparent'
 
@@ -42,6 +43,7 @@ export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (
         <HeroArtwork />
       </section>
       <StudioStack />
+      <ProcessTimeline labels={labels.process} />
     </main>
   )
 }

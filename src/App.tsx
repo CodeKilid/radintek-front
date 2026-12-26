@@ -3,6 +3,7 @@ import { ChatWidget } from './components/ChatWidget'
 import { Hero } from './components/Hero'
 import { Icon } from './components/Icon'
 import { SiteHeader } from './components/SiteHeader'
+import { SelectedWorks } from './components/SelectedWorks'
 import { copy, type Locale, type Panel } from './copy'
 
 function App() {
@@ -12,6 +13,10 @@ function App() {
   const labels = copy[locale]
 
   function openPanel(nextPanel: Panel) {
+    if (nextPanel === 'work') {
+      document.getElementById('selected-works')?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
     setPanel(nextPanel)
     dialog.current?.showModal()
   }
@@ -26,7 +31,10 @@ function App() {
   return (
     <div className="@container mx-auto w-[calc(100%-2*var(--page-gutter))] max-w-(--page-max-width) [--page-gutter:clamp(0.75rem,2.1vw,2rem)] [--page-max-width:var(--container-desktop)] lg:[--page-max-width:var(--container-5xl)] xl:[--page-max-width:var(--container-7xl)] 2xl:[--page-max-width:var(--container-desktop)]">
       <SiteHeader labels={labels} locale={locale} onToggleLocale={toggleLocale} onOpenPanel={openPanel} />
-      <Hero labels={labels} onOpenPanel={openPanel} />
+      <main>
+        <Hero labels={labels} onOpenPanel={openPanel} />
+        <SelectedWorks locale={locale} onContact={() => openPanel('contact')} />
+      </main>
       <ChatWidget labels={labels} onOpenPanel={openPanel} />
 
       <dialog ref={dialog} aria-labelledby="panel-title" className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-white p-6 text-ink shadow-card backdrop:bg-ink/35">

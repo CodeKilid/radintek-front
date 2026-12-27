@@ -34,7 +34,11 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
   const profileRef = useRef<HTMLElement>(null)
   const thumbnailsRef = useRef<HTMLUListElement>(null)
   const selected = members[selectedIndex]
-  const neighbors = [-2, -1, 1, 2, 3].map(offset => (selectedIndex + offset + members.length) % members.length)
+  const leftNeighborCount = Math.floor((members.length - 1) / 2)
+  const neighbors = Array.from({ length: members.length - 1 }, (_, index) => {
+    const offset = index < leftNeighborCount ? index - leftNeighborCount : index - leftNeighborCount + 1
+    return (selectedIndex + offset + members.length) % members.length
+  })
 
   useEffect(() => {
     const list = thumbnailsRef.current
@@ -116,7 +120,7 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[calc(50%-40px)] hidden border-t border-dashed border-[#d8d0e2] lg:block" />
 
           <ul aria-label={text.choose} className="relative hidden items-center justify-around gap-2 lg:flex">
-            {neighbors.slice(0, 2).map(index => <li key={members[index].id}>{thumbnail(members[index], index)}</li>)}
+            {neighbors.slice(0, leftNeighborCount).map(index => <li key={members[index].id}>{thumbnail(members[index], index)}</li>)}
           </ul>
 
           <article id="team-spotlight-profile" ref={profileRef} tabIndex={0} aria-label={text.profile} className="relative mx-auto w-full max-w-75 rounded-[14px] border border-[#ece5f5] bg-white p-5 text-start shadow-[0_12px_40px_-15px_#7052b640]" dir={rtl ? 'rtl' : 'ltr'}>
@@ -145,7 +149,7 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
           </article>
 
           <ul aria-label={text.choose} className="relative hidden items-center justify-around gap-2 lg:flex">
-            {neighbors.slice(2).map(index => <li key={members[index].id}>{thumbnail(members[index], index)}</li>)}
+            {neighbors.slice(leftNeighborCount).map(index => <li key={members[index].id}>{thumbnail(members[index], index)}</li>)}
           </ul>
         </div>
 

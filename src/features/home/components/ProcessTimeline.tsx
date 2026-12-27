@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import type { SiteCopy } from '../copy'
+import type { SiteCopy } from '../../../app/i18n/copy'
 import { ProcessIllustration } from './ProcessIllustration'
 
 const numberLabel = (index: number) => String(index + 1).padStart(2, '0')
@@ -96,7 +96,7 @@ export function ProcessTimeline({ labels }: { labels: SiteCopy['process'] }) {
       id="process"
       ref={sectionRef}
       aria-label={labels.label}
-      className="mx-auto max-w-7xl lg:motion-safe:[@media(min-height:700px)]:min-h-[170svh]"
+      className="scroll-mt-25 mx-auto max-w-7xl lg:motion-safe:[@media(min-height:700px)]:min-h-[170svh]"
     >
       <div className="px-1 pt-6 pb-12 sm:px-4 lg:motion-safe:[@media(min-height:700px)]:hidden">
         <nav aria-label={labels.label} className="grid grid-cols-3 gap-2">
@@ -119,7 +119,7 @@ export function ProcessTimeline({ labels }: { labels: SiteCopy['process'] }) {
         ref={panelRef}
         className="hidden min-h-[calc(100svh-5.5rem)] flex-col justify-center gap-10 pt-8 pb-12 lg:motion-safe:[@media(min-height:700px)]:sticky lg:motion-safe:[@media(min-height:700px)]:top-[5.5rem] lg:motion-safe:[@media(min-height:700px)]:flex"
       >
-        <div key={activeStage} className="process-slide min-h-72 xl:min-h-80">
+        <div key={activeStage} className="motion-safe:animate-[process-slide-in_260ms_ease-out_both] min-h-72 xl:min-h-80">
           <ProcessSlide labels={labels} stage={activeStage} />
         </div>
 

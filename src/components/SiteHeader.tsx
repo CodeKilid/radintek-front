@@ -1,5 +1,5 @@
 import radinLogo from '../assets/radin-logo-128.webp'
-import type { Locale, Panel, SiteCopy } from '../copy'
+import type { Locale, Panel, SiteCopy } from '../app/i18n/copy'
 import { Icon } from './Icon'
 
 const navigation = ['work', 'services', 'articles', 'contact'] as const

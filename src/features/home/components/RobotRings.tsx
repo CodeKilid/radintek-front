@@ -1,8 +1,8 @@
 import { useId, type ReactNode } from 'react'
 
 const rings = [
-  { radius: 344, depth: 66, tilt: -22, motion: 'robot-ring-outer', shimmer: 'robot-ring-light' },
-  { radius: 306, depth: 49, tilt: 17, motion: 'robot-ring-inner', shimmer: 'robot-ring-light robot-ring-light--reverse' },
+  { radius: 344, depth: 66, tilt: -22, motion: "motion-safe:animate-[robot-ring-outer_8s_ease-in-out_infinite]", shimmer: "motion-safe:animate-[robot-ring-light_5s_linear_infinite]" },
+  { radius: 306, depth: 49, tilt: 17, motion: "motion-safe:animate-[robot-ring-inner_6.5s_ease-in-out_infinite]", shimmer: "motion-safe:animate-[robot-ring-light_5s_linear_infinite] motion-safe:[animation-direction:reverse] motion-safe:[animation-duration:4s]" },
 ]
 
 export function RobotRings({ children }: { children: ReactNode }) {

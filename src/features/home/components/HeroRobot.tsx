@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import robot from '../assets/hero-robot-body.webp'
+import robot from '../../../assets/hero-robot-body.webp'
 import { RobotRings } from './RobotRings'
 
 const eyeCenters = ['41.5%', '58.5%']
@@ -55,7 +55,7 @@ export function HeroRobot() {
             style={{ transform: `translate(${gaze.x * 4.5}%, ${gaze.y * 4.5}%)` }}
           >
             {eyeCenters.map((left) => (
-              <span key={left} className="robot-eye absolute top-[58%] h-[18.5%] w-[4.15%] -translate-1/2 rounded-full bg-[#dec3ff] shadow-[0_0_1.7cqw_0.4cqw_#b374fd99]" style={{ left }} />
+              <span key={left} className="motion-safe:animate-[robot-blink_6.4s_ease-in-out_infinite] absolute top-[58%] h-[18.5%] w-[4.15%] -translate-1/2 rounded-full bg-[#dec3ff] shadow-[0_0_1.7cqw_0.4cqw_#b374fd99]" style={{ left }} />
             ))}
           </div>
         </div>

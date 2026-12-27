@@ -1,6 +1,7 @@
 import { HeroRobot } from './HeroRobot'
 
-const card = 'hero-card absolute z-10 hidden rounded-[clamp(8px,1.8cqw,16px)] border border-white/95 bg-white/85 text-start shadow-card sm:block'
+const card = "absolute z-10 hidden rounded-[clamp(8px,1.8cqw,16px)] border border-white/95 bg-white/85 text-start shadow-card sm:block"
+const floatingCard = `${card} motion-safe:animate-[hero-card-float_5.2s_ease-in-out_var(--card-float-delay,_0s)_infinite]`
 const caption = 'font-mono text-[clamp(7px,1.16cqw,11px)] font-medium tracking-wide text-[#6555a0]'
 
 // Each line starts on the orbit and reaches the nearest edge of its card.
@@ -51,7 +52,7 @@ export function HeroArtwork() {
       </div>
       <HeroRobot />
 
-      <div className={`${card} top-[14%] left-0 w-1/4 overflow-hidden font-mono text-[clamp(7px,1.16cqw,11px)] leading-[1.65] text-[#494254]`}>
+      <div className={`${floatingCard} top-[14%] left-0 w-1/4 overflow-hidden font-mono text-[clamp(7px,1.16cqw,11px)] leading-[1.65] text-[#494254]`}>
         <div className="flex items-center justify-between border-b border-[#eae5f5] px-[1.4cqw] py-[.85cqw]">
           <div className="flex gap-[.45cqw] text-[#d9cdef]">
             <span className="size-[.8cqw] rounded-full bg-current" />
@@ -61,8 +62,8 @@ export function HeroArtwork() {
           <span className="text-muted">webso ~ zsh</span>
         </div>
         <div className="p-[1.4cqw]">
-          <p><span className="terminal-command inline-block whitespace-nowrap">$ webso deploy <span className="text-[#6555a0]">--prod</span></span></p>
-          <div className="terminal-output">
+          <p><span className="motion-safe:animate-[terminal-type_8s_steps(21,_end)_infinite] inline-block whitespace-nowrap">$ webso deploy <span className="text-[#6555a0]">--prod</span></span></p>
+          <div className="motion-safe:animate-[terminal-print_8s_steps(3,_end)_infinite]">
             <p><span className="text-emerald-700">✓</span> build &nbsp; 2.1s</p>
             <p><span className="text-emerald-700">✓</span> pwa · seo ready</p>
             <p><span className="text-emerald-700">✓</span> live → webso.ir</p>
@@ -70,20 +71,20 @@ export function HeroArtwork() {
         </div>
       </div>
 
-      <div className={`${card} lighthouse-card top-[4%] right-[1.5%] w-[19.5%] p-[1.65cqw] [--card-float-delay:-1.3s]`}>
+      <div className={`${card} motion-safe:animate-[hero-card-float_5.2s_ease-in-out_var(--card-float-delay,_0s)_infinite,_lighthouse-rise_8s_ease-out_infinite] top-[4%] right-[1.5%] w-[19.5%] p-[1.65cqw] [--card-float-delay:-1.3s]`}>
         <div className="flex items-center justify-between gap-1">
           <span className={caption}>LIGHTHOUSE</span>
           <StatusDot />
         </div>
-        <p className="lighthouse-score mt-[.75cqw] text-right font-[system-ui] text-[clamp(14px,3.2cqw,29px)] leading-none font-extrabold text-[#7952e9]"><span>98</span>/100</p>
+        <p className="motion-safe:[counter-reset:lighthouse-score_calc(var(--lighthouse-progress)_*_98)] motion-safe:tabular-nums motion-safe:[&_>_span]:hidden motion-safe:before:[content:counter(lighthouse-score)] mt-[.75cqw] text-right font-[system-ui] text-[clamp(14px,3.2cqw,29px)] leading-none font-extrabold text-[#7952e9]"><span>98</span>/100</p>
         <div className="mt-[.7cqw] flex h-[2.4cqw] items-end gap-[.32cqw]">
           {[30, 42, 48, 65, 55, 100].map((height) => (
-            <span key={height} className="lighthouse-bar w-[1cqw] origin-bottom rounded-t-[2px] bg-linear-to-b from-[#a18aff] to-[#6847e7]" style={{ height: `${height}%` }} />
+            <span key={height} className="motion-safe:[scale:1_var(--lighthouse-progress)] w-[1cqw] origin-bottom rounded-t-[2px] bg-linear-to-b from-[#a18aff] to-[#6847e7]" style={{ height: `${height}%` }} />
           ))}
         </div>
       </div>
 
-      <div className={`${card} top-[63%] left-[5%] w-[20%] p-[1.55cqw] [--card-float-delay:-2.6s]`}>
+      <div className={`${floatingCard} top-[63%] left-[5%] w-[20%] p-[1.55cqw] [--card-float-delay:-2.6s]`}>
         <div className="flex items-center justify-between gap-1">
           <span className={caption}>ROOYI · AI AGENT</span>
           <StatusDot />
@@ -92,7 +93,7 @@ export function HeroArtwork() {
         <p dir="rtl" lang="fa" className="mt-[.3cqw] text-start text-[clamp(7px,1.02cqw,10px)] text-muted">دستیار هوشمند وبسو</p>
       </div>
 
-      <div className={`${card} top-[62%] right-[6.5%] w-[19.5%] p-[1.55cqw] [--card-float-delay:-3.9s]`}>
+      <div className={`${floatingCard} top-[62%] right-[6.5%] w-[19.5%] p-[1.55cqw] [--card-float-delay:-3.9s]`}>
         <div className={`${caption} flex justify-between gap-1`}><span>SHIPPED</span><span>2019–26</span></div>
         <p dir="rtl" lang="fa" className="mt-[.75cqw] text-start text-[clamp(14px,2.9cqw,27px)] leading-none font-extrabold text-[#7952e9]">۸۲+</p>
         <p dir="rtl" lang="fa" className="mt-[.65cqw] text-start text-[clamp(7px,1.02cqw,10px)] text-muted">پروژه‌ی تکمیل‌شده</p>

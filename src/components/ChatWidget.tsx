@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Panel, SiteCopy } from '../copy'
+import type { Panel, SiteCopy } from '../app/i18n/copy'
 import { Icon } from './Icon'
 
 export function ChatWidget({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (panel: Panel) => void }) {

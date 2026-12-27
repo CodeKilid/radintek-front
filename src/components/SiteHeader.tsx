@@ -1,4 +1,4 @@
-import radinLogo from '../assets/radin-logo-128.png'
+import radinLogo from '../assets/radin-logo-128.webp'
 import type { Locale, Panel, SiteCopy } from '../copy'
 import { Icon } from './Icon'
 

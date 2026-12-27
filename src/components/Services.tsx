@@ -179,9 +179,11 @@ export function Services({
   const isPersian = locale === "fa";
 
   useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
     let frame = 0;
     function updateActiveSkill() {
       frame = 0;
+      if (mobileQuery.matches) return;
       const track = trackRef.current;
       const stage = stageRef.current;
       if (!track || !stage) return;
@@ -207,10 +209,12 @@ export function Services({
     if (header) observer.observe(header);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
+    mobileQuery.addEventListener("change", scheduleUpdate);
     scheduleUpdate();
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
+      mobileQuery.removeEventListener("change", scheduleUpdate);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
@@ -221,6 +225,10 @@ export function Services({
   }, [activeIndex]);
 
   function scrollToSkill(index: number) {
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setActiveIndex(index);
+      return;
+    }
     const track = trackRef.current;
     const stage = stageRef.current;
     if (!track || !stage) return;

@@ -104,8 +104,12 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
           <p key={`${selected.id}-${locale}`} data-spotlight-backdrop-name className="whitespace-nowrap px-4 text-[clamp(64px,11vw,156px)] leading-[1.2] font-black tracking-[-3px] text-[#eeebf3] motion-safe:animate-[team-profile-enter_.35s_ease-out] sm:tracking-[-5px]">{selected.name[locale]}</p>
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute top-30 left-1/2 z-1 aspect-square w-[min(100%,400px)] -translate-x-1/2 opacity-30 mix-blend-multiply grayscale [mask-image:linear-gradient(#000_45%,transparent_95%)] sm:top-6 sm:w-[min(64%,600px)]">
-          <TeamPortrait key={selected.id} member={selected} locale={locale} decorative className="[mask-image:radial-gradient(ellipse_65%_75%_at_50%_40%,#000_25%,transparent_73%)] motion-safe:animate-[team-profile-enter_.4s_ease-out]" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-30 left-1/2 z-1 aspect-square w-[min(100%,400px)] -translate-x-1/2 [mask-image:linear-gradient(#000_45%,transparent_95%)] sm:top-6 sm:w-[min(64%,600px)]">
+          <div className="size-full bg-[#fcfbfe] [mask-image:radial-gradient(ellipse_65%_75%_at_50%_40%,#000_25%,transparent_73%)]">
+            <div className="size-full opacity-30 grayscale">
+              <TeamPortrait key={selected.id} member={selected} locale={locale} decorative className="motion-safe:animate-[team-profile-enter_.4s_ease-out]" />
+            </div>
+          </div>
         </div>
 
         <div className="relative z-5 mt-45 grid items-center gap-5 px-5 pb-10 sm:mt-55 sm:px-10 lg:mt-55 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:gap-6 lg:pb-20" dir="ltr">

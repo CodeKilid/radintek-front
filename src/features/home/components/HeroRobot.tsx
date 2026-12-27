@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import robot from '../assets/hero-robot-body.webp'
+import robot from '../../../assets/hero-robot-body.webp'
 import { RobotRings } from './RobotRings'
 
 const eyeCenters = ['41.5%', '58.5%']

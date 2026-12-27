@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import panel from '../assets/process-workflow-panel.webp'
+import panel from '../../../assets/process-workflow-panel.webp'
 
 const rearRoute = 'M 114 91 C 60 105 3 139 18 168 C 34 197 99 203 161 201 C 234 199 290 188 342 207'
 const frontRoute = 'M 342 207 C 391 224 403 251 377 274 C 345 302 263 290 182 309 C 135 320 96 335 85 350'

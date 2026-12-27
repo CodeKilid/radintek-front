@@ -1,6 +1,6 @@
-import teamWalk from '../assets/radin-tech-team-walk.gif'
-import teamWalkStill from '../assets/radin-tech-team-walk-still.webp'
-import type { SiteCopy } from '../copy'
+import teamWalk from '../../../assets/radin-tech-team-walk.gif'
+import teamWalkStill from '../../../assets/radin-tech-team-walk-still.webp'
+import type { SiteCopy } from '../../../app/i18n/copy'
 import { ProcessConversation } from './ProcessConversation'
 import { ProcessWorkflow } from './ProcessWorkflow'
 

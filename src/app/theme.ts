@@ -1,12 +1,12 @@
-import yekanThin from './fonts/YekanBakh-Thin.woff'
-import yekanLight from './fonts/YekanBakh-Light.woff'
-import yekanRegular from './fonts/YekanBakh-Regular.woff'
-import yekanSemiBold from './fonts/YekanBakh-SemiBold.woff'
-import yekanBold from './fonts/YekanBakh-Bold.woff'
-import yekanExtraBold from './fonts/YekanBakh-ExtraBold.woff'
-import yekanBlack from './fonts/YekanBakh-Black.woff'
-import yekanExtraBlack from './fonts/YekanBakh-ExtraBlack.woff'
-import poppinsExtraBold from './fonts/PoppinsLatin-ExtraBold.ttf'
+import yekanThin from '../assets/fonts/YekanBakh-Thin.woff'
+import yekanLight from '../assets/fonts/YekanBakh-Light.woff'
+import yekanRegular from '../assets/fonts/YekanBakh-Regular.woff'
+import yekanSemiBold from '../assets/fonts/YekanBakh-SemiBold.woff'
+import yekanBold from '../assets/fonts/YekanBakh-Bold.woff'
+import yekanExtraBold from '../assets/fonts/YekanBakh-ExtraBold.woff'
+import yekanBlack from '../assets/fonts/YekanBakh-Black.woff'
+import yekanExtraBlack from '../assets/fonts/YekanBakh-ExtraBlack.woff'
+import poppinsExtraBold from '../assets/fonts/PoppinsLatin-ExtraBold.ttf'
 
 const fonts = [
   { family: 'Yekan Bakh', source: yekanThin, weight: '100' },

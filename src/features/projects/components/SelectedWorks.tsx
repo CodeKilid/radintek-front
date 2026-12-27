@@ -1,28 +1,7 @@
+import { projects, projectCopy, type Project } from '../data/projects'
 import { useRef, useState } from 'react'
-import type { Locale } from '../copy'
-import { Icon } from './Icon'
-import kayar1 from '../assets/projects/kayar1.svg'
-import kayar2 from '../assets/projects/kayar2.svg'
-import easy1 from '../assets/projects/easysurprise1.png'
-import easy2 from '../assets/projects/easysurprise2.png'
-import easy3 from '../assets/projects/easysurprise3.png'
-import easy4 from '../assets/projects/easysurprise4.png'
-import plako from '../assets/projects/plako1.jpg'
-import code1 from '../assets/projects/codekilidcourse1.svg'
-import code2 from '../assets/projects/codekilidcourse2.svg'
-import estate1 from '../assets/projects/realstate1.png'
-import estate2 from '../assets/projects/realstate2.png'
-import estate3 from '../assets/projects/realstate3.png'
-import estate4 from '../assets/projects/realstate4.png'
-import estate5 from '../assets/projects/realstate5.png'
-
-const projects = [
-  { id: 'codekilid', category: 'academy', fa: 'دوره‌های کد کلید', en: 'Code Kilid courses', images: [code2, code1], faDescription: 'طراحی صفحات دوره‌های آموزشی کد کلید در دسکتاپ و موبایل.', enDescription: 'Desktop and mobile course page designs for Code Kilid.' },
-  { id: 'easy', category: 'app', fa: 'ایزی سورپرایز', en: 'Easy Surprise', images: [easy3, easy1, easy2, easy4], faDescription: 'طراحی صفحات و پنل مدیریت ایزی سورپرایز.', enDescription: 'Page designs and the administration dashboard for Easy Surprise.' },
-  { id: 'plako', category: 'app', fa: 'پلاکو؛ دستیار هوشمند املاک', en: 'Plako · Real estate assistant', images: [plako], faDescription: 'رابط گفت‌وگو با دستیار هوشمند املاک پلاکو در مشاورینو.', enDescription: 'The conversational interface for Plako, Moshaverino’s real estate assistant.' },
-  { id: 'kayar', category: 'app', fa: 'کایار', en: 'Kayar', images: [kayar2, kayar1], faDescription: 'پیش‌نمایش طراحی صفحات کایار.', enDescription: 'A preview of the Kayar page designs.' },
-  { id: 'moshaverino', category: 'app', fa: 'مشاورینو', en: 'Moshaverino', images: [estate5, estate2, estate1, estate4, estate3], faDescription: 'طراحی صفحات و پنل مشاورینو برای مدیریت فایل‌های ملک و درخواست‌های مشتریان.', enDescription: 'Page and dashboard designs for managing property listings and customer requests in Moshaverino.' },
-] as const
+import type { Locale } from '../../../app/i18n/copy'
+import { Icon } from '../../../components/Icon'
 
 const cardLayouts = [
   "[grid-column:1_/_8] [grid-row:1_/_3] [&_img]:w-[calc(100%_-_28px)] [&_img]:mt-11.5 [&_img]:mb-auto [&_img]:[aspect-ratio:1.15] [&>div]:min-h-23 [&_h3]:text-[clamp(22px,_2vw,_31px)] max-[768px]:col-span-full max-[768px]:row-auto max-[768px]:[&_img]:w-[92%] max-[768px]:[&_img]:max-w-135 max-[768px]:[&_img]:mt-9",
@@ -32,19 +11,12 @@ const cardLayouts = [
   "[grid-column:7_/_13] max-[768px]:col-auto max-[768px]:row-auto"
 ]
 
-type Project = (typeof projects)[number]
-
-const labels = {
-  fa: { title: 'کارهایی که به آن‌ها افتخار می‌کنیم', all: 'همه پروژه‌ها', close: 'بستن پیش‌نمایش پروژه', preview: 'پیش‌نمایش پروژه', contact: 'شما هم پروژه‌ای در ذهن دارید؟', action: 'درباره پروژه‌تان صحبت کنیم', categories: { app: 'وب‌اپ و پلتفرم', store: 'فروشگاه آنلاین', brand: 'برند', health: 'درمانی', academy: 'آموزشی' } },
-  en: { title: 'Work we’re proud of', all: 'All projects', close: 'Close project preview', preview: 'Project preview', contact: 'Have a project in mind?', action: 'Let’s talk about your project', categories: { app: 'Web app & platform', store: 'Online store', brand: 'Brand', health: 'Healthcare', academy: 'Education' } },
-}
-
 function ProjectArtwork({ project, locale }: { project: Project; locale: Locale }) {
   return <img src={project.images[0]} alt={project[locale]} className="group-hover/work:scale-[1.025] block shrink-0 w-[calc(100%_-_40px)] [aspect-ratio:16_/_9] mt-9 mx-auto mb-0 object-cover object-top rounded-[10px] [transition:transform_.45s] max-[768px]:w-[calc(100%_-_20px)] max-[768px]:mt-7 max-[768px]:rounded-[6px] max-[421px]:w-[calc(100%_-_32px)] motion-reduce:transition-none" loading="lazy" decoding="async" />
 }
 
 export function SelectedWorks({ locale, onContact }: { locale: Locale; onContact: () => void }) {
-  const text = labels[locale]
+  const text = projectCopy[locale]
   const [selected, setSelected] = useState<Project | null>(null)
   const [imageIndex, setImageIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)

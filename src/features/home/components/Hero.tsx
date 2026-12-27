@@ -1,6 +1,6 @@
-import type { Panel, SiteCopy } from '../copy'
+import type { Panel, SiteCopy } from '../../../app/i18n/copy'
 import { HeroArtwork } from './HeroArtwork'
-import { Icon } from './Icon'
+import { Icon } from '../../../components/Icon'
 import { StudioStack } from './StudioStack'
 import { ProcessTimeline } from './ProcessTimeline'
 

@@ -1,10 +1,10 @@
+import type { CapabilityId } from '../data/capabilities'
 import { useEffect, useId, useRef } from 'react'
 
 const animationDelays = ["[animation-delay:0s]", "[animation-delay:-.6s]", "[animation-delay:-1.2s]", "[animation-delay:-1.8s]"]
 
 const motion = 'motion-reduce:animate-none [animation-play-state:paused] group-data-[motion=running]/capability:[animation-play-state:running]'
 
-type CapabilityId = 'web' | 'mobile' | 'ai' | 'software' | 'seo'
 
 export function CapabilityArtwork({ id }: { id: CapabilityId }) {
   const artworkId = useId()

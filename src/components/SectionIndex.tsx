@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import type { Locale } from '../copy'
+import type { Locale } from '../app/i18n/copy'
 
 const sections = [
   { id: 'intro', fa: 'معرفی', en: 'Introduction' },

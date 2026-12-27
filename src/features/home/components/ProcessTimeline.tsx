@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import type { SiteCopy } from '../copy'
+import type { SiteCopy } from '../../../app/i18n/copy'
 import { ProcessIllustration } from './ProcessIllustration'
 
 const numberLabel = (index: number) => String(index + 1).padStart(2, '0')

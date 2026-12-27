@@ -1,5 +1,5 @@
 import radinLogo from "../assets/radin-logo-128.webp";
-import type { Locale, SiteCopy } from "../copy";
+import type { Locale, SiteCopy } from "../app/i18n/copy";
 import { Icon } from "./Icon";
 
 const footerCopy = {

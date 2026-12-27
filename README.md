@@ -2,6 +2,70 @@
 
 React, TypeScript, Vite, and Tailwind CSS. Includes Persian and English layouts.
 
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── i18n/
+│   │   └── copy.ts
+│   ├── layout/
+│   │   └── MainLayout.tsx
+│   ├── App.tsx
+│   └── theme.ts
+├── assets/
+│   ├── fonts/
+│   ├── projects/
+│   └── ...images and artwork
+├── components/
+│   ├── ChatWidget.tsx
+│   ├── Icon.tsx
+│   ├── SectionIndex.tsx
+│   ├── SiteFooter.tsx
+│   └── SiteHeader.tsx
+├── features/
+│   ├── home/
+│   │   ├── components/
+│   │   │   ├── Hero.tsx
+│   │   │   ├── HeroArtwork.tsx
+│   │   │   ├── HeroRobot.tsx
+│   │   │   ├── ProcessConversation.tsx
+│   │   │   ├── ProcessIllustration.tsx
+│   │   │   ├── ProcessTimeline.tsx
+│   │   │   ├── ProcessWorkflow.tsx
+│   │   │   ├── RobotRings.tsx
+│   │   │   └── StudioStack.tsx
+│   │   └── pages/
+│   │       └── HomePage.tsx
+│   ├── projects/
+│   │   ├── components/
+│   │   │   └── SelectedWorks.tsx
+│   │   └── data/
+│   │       └── projects.ts
+│   ├── project-request/
+│   │   ├── components/
+│   │   │   └── ProjectConfigurator.tsx
+│   │   └── data/
+│   │       └── projectOptions.ts
+│   └── services/
+│       ├── components/
+│       │   ├── CapabilityArtwork.tsx
+│       │   └── Services.tsx
+│       └── data/
+│           └── capabilities.ts
+├── index.css
+└── main.tsx
+```
+
+`app/` owns application setup, shared translations, and the site layout.
+`components/` contains shared UI; `features/` groups each existing feature's UI
+and data. `HomePage` composes the landing page sections, and `MainLayout` handles
+language switching, section navigation, and the shared dialog.
+
+The site currently has one page with section links, so it does not need a routing
+library or additional route pages. Styling uses Tailwind classes in components;
+`index.css` only loads Tailwind and its configuration.
+
 ## Local development
 
 Use Node.js 22 (22.18.0 or newer) and Yarn Classic 1.22.22.

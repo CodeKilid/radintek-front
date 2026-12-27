@@ -72,7 +72,7 @@ export function SiteFooter({
           </a>
         </div>
 
-        <div className="mt-[clamp(16px,_3vw,_44px)] [background:linear-gradient(180deg,_#705691_4%,_#4a365f_48%,_#251a34_91%)] bg-clip-text text-transparent font-poppins text-[22cqi] font-extrabold tracking-[-.045em] leading-[.96] text-center whitespace-nowrap select-none [&_span]:text-[#a982fa]" dir="ltr" aria-hidden="true">
+        <div className="mt-[clamp(16px,_3vw,_44px)] [background-image:linear-gradient(180deg,_#705691_4%,_#4a365f_48%,_#251a34_91%)] bg-clip-text text-transparent font-poppins text-[22cqi] font-extrabold tracking-[-.045em] leading-[.96] text-center whitespace-nowrap select-none [&_span]:text-[#a982fa]" dir="ltr" aria-hidden="true">
           radintek<span>.</span>
         </div>
       </div>

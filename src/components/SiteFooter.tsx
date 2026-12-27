@@ -1,25 +1,31 @@
-import radinLogo from '../assets/radin-logo-128.png'
-import type { Locale, SiteCopy } from '../copy'
-import { Icon } from './Icon'
-import './SiteFooter.css'
+import radinLogo from "../assets/radin-logo-128.webp";
+import type { Locale, SiteCopy } from "../copy";
+import { Icon } from "./Icon";
+import "./SiteFooter.css";
 
 const footerCopy = {
   fa: {
-    navigation: 'نقشهٔ سایت',
-    process: 'فرایند همکاری',
-    contact: 'ارتباط با ما',
-    backToTop: 'بازگشت به بالا',
+    navigation: "نقشهٔ سایت",
+    process: "فرایند همکاری",
+    contact: "ارتباط با ما",
+    backToTop: "بازگشت به بالا",
   },
   en: {
-    navigation: 'Sitemap',
-    process: 'Our process',
-    contact: 'Get in touch',
-    backToTop: 'Back to top',
+    navigation: "Sitemap",
+    process: "Our process",
+    contact: "Get in touch",
+    backToTop: "Back to top",
   },
-}
+};
 
-export function SiteFooter({ labels, locale }: { labels: SiteCopy; locale: Locale }) {
-  const text = footerCopy[locale]
+export function SiteFooter({
+  labels,
+  locale,
+}: {
+  labels: SiteCopy;
+  locale: Locale;
+}) {
+  const text = footerCopy[locale];
 
   return (
     <footer className="site-footer">
@@ -36,9 +42,15 @@ export function SiteFooter({ labels, locale }: { labels: SiteCopy; locale: Local
           <nav aria-labelledby="footer-navigation">
             <h2 id="footer-navigation">{text.navigation}</h2>
             <ul>
-              <li><a href="#selected-works">{labels.nav.work}</a></li>
-              <li><a href="#services">{labels.nav.services}</a></li>
-              <li><a href="#process">{text.process}</a></li>
+              <li>
+                <a href="#selected-works">{labels.nav.work}</a>
+              </li>
+              <li>
+                <a href="#services">{labels.nav.services}</a>
+              </li>
+              <li>
+                <a href="#process">{text.process}</a>
+              </li>
             </ul>
           </nav>
 
@@ -52,7 +64,9 @@ export function SiteFooter({ labels, locale }: { labels: SiteCopy; locale: Local
         </div>
 
         <div className="site-footer-meta">
-          <small dir="ltr">© {new Date().getFullYear()} {labels.brand}</small>
+          <small dir="ltr">
+            © {new Date().getFullYear()} {labels.brand}
+          </small>
           <a href="#intro">
             {text.backToTop}
             <Icon name="arrow" className="size-4 -rotate-90" />
@@ -64,5 +78,5 @@ export function SiteFooter({ labels, locale }: { labels: SiteCopy; locale: Local
         </div>
       </div>
     </footer>
-  )
+  );
 }

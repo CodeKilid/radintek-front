@@ -54,9 +54,12 @@
   font-size: 17px;
   font-weight: 700;
   white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
   transition: background .2s, color .2s, box-shadow .2s;
 }
 
+.capability-tab > * { pointer-events: none; }
 .capability-tab svg { width: 23px; height: 23px; flex-shrink: 0; color: #9c7ce4; }
 .capability-tab:hover { background: white; border-color: #b79bed; }
 .capability-tab[aria-current="step"] { border-color: transparent; background: linear-gradient(160deg, #9160ff, #7040e7); color: white; box-shadow: 0 14px 28px -12px #8250e866; }

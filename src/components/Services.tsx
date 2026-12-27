@@ -181,6 +181,7 @@ export function Services({
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     let frame = 0;
+    let stopDesktopTracking: (() => void) | undefined;
     function updateActiveSkill() {
       frame = 0;
       if (mobileQuery.matches) return;
@@ -202,21 +203,32 @@ export function Services({
     function scheduleUpdate() {
       if (!frame) frame = requestAnimationFrame(updateActiveSkill);
     }
-    const observer = new ResizeObserver(scheduleUpdate);
-    if (trackRef.current) observer.observe(trackRef.current);
-    if (stageRef.current) observer.observe(stageRef.current);
-    const header = document.querySelector("header");
-    if (header) observer.observe(header);
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    mobileQuery.addEventListener("change", scheduleUpdate);
-    scheduleUpdate();
+    function syncNavigationMode() {
+      stopDesktopTracking?.();
+      stopDesktopTracking = undefined;
+      if (mobileQuery.matches) return;
+
+      const observer = new ResizeObserver(scheduleUpdate);
+      if (trackRef.current) observer.observe(trackRef.current);
+      if (stageRef.current) observer.observe(stageRef.current);
+      const header = document.querySelector("header");
+      if (header) observer.observe(header);
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate);
+      scheduleUpdate();
+      stopDesktopTracking = () => {
+        window.removeEventListener("scroll", scheduleUpdate);
+        window.removeEventListener("resize", scheduleUpdate);
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        frame = 0;
+      };
+    }
+    mobileQuery.addEventListener("change", syncNavigationMode);
+    syncNavigationMode();
     return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      mobileQuery.removeEventListener("change", scheduleUpdate);
-      observer.disconnect();
-      cancelAnimationFrame(frame);
+      mobileQuery.removeEventListener("change", syncNavigationMode);
+      stopDesktopTracking?.();
     };
   }, []);
 

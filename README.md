@@ -70,9 +70,9 @@ language switching, section navigation, and the shared dialog.
 
 The team section lives in `features/team/`. Its sample names, translated
 bios, roles, and portrait settings are in `features/team/data/members.ts`.
-Replace those profiles with the real team before publishing. The current portraits
-come from the supplied reference image; an individual photo only needs an
-`image.src` (omit `position` and `size`).
+Replace those profiles with the real team before publishing. Members use built-in
+portrait placeholders until an `image.src` is provided. An optional
+`image.position` controls the photo's crop.
 
 `TeamSpotlight` renders the team section at `#team`: a faded portrait,
 oversized member name, profile card, and selectable grayscale thumbnails.

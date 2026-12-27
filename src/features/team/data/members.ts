@@ -1,4 +1,3 @@
-import referencePortraits from '../../../assets/team/reference-portraits.png'
 import type { Locale } from '../../../app/i18n/copy'
 
 type LocalizedText = Record<Locale, string>
@@ -8,20 +7,12 @@ export type TeamMember = {
   name: LocalizedText
   role: LocalizedText
   description: LocalizedText
-  image: { src: string; position?: string; size?: string }
+  image?: { src: string; position?: string }
 }
 
 // Sample profiles: replace with the team's real names, bios, and photos.
-// Reference portraits are cropped in CSS. For an individual photo, use
-// image: { src: '/team/person.webp' } without position or size.
-function referencePortrait(centerX: number, centerY: number): TeamMember['image'] {
-  const diameter = 176
-  return {
-    src: referencePortraits,
-    position: `${(centerX - diameter / 2) / (1536 - diameter) * 100}% ${(centerY - diameter / 2) / (1024 - diameter) * 100}%`,
-    size: `${1536 / diameter * 100}% auto`,
-  }
-}
+// Add image: { src: '/team/person.webp' } to use an individual photo.
+// Members without a photo use the built-in portrait placeholder.
 
 export const members: TeamMember[] = [
   {
@@ -32,7 +23,6 @@ export const members: TeamMember[] = [
       fa: 'از شناخت کاربر تا آخرین جزئیات رابط؛ تجربه‌هایی ساده و دلنشین برای آدم‌ها طراحی می‌کند.',
       en: 'Turns user insights into thoughtful interfaces, making every interaction feel simple and natural.',
     },
-    image: referencePortrait(1167, 560),
   },
   {
     id: 'product',
@@ -42,7 +32,6 @@ export const members: TeamMember[] = [
       fa: 'ایده‌ها را به مسیر روشن محصول تبدیل می‌کند و کنار تیم می‌ماند تا هر قدم به نیاز واقعی کاربر برسد.',
       en: 'Connects big ideas to real user needs, keeping the team focused from the first sketch to launch.',
     },
-    image: referencePortrait(1039, 782),
   },
   {
     id: 'blockchain',
@@ -52,7 +41,6 @@ export const members: TeamMember[] = [
       fa: 'با دقت در جزئیات و نگاه به آینده، قراردادهای هوشمند و راهکارهای غیرمتمرکز می‌سازد.',
       en: 'Builds carefully considered smart contracts and decentralized products with an eye on what comes next.',
     },
-    image: referencePortrait(497, 782),
   },
   {
     id: 'ai',
@@ -62,7 +50,6 @@ export const members: TeamMember[] = [
       fa: 'از دل داده‌ها راه‌حل پیدا می‌کند و هوش مصنوعی را به ابزاری کاربردی برای مسائل روزمره تبدیل می‌کند.',
       en: 'Finds possibilities in data and turns machine learning into useful solutions for everyday challenges.',
     },
-    image: referencePortrait(367, 560),
   },
   {
     id: 'frontend',
@@ -72,7 +59,6 @@ export const members: TeamMember[] = [
       fa: 'طرح‌ها را به تجربه‌های زنده و روان تبدیل می‌کند؛ با علاقه به جزئیات، دسترس‌پذیری و کد تمیز.',
       en: 'Brings designs to life with fluid, accessible experiences and a love for the little details.',
     },
-    image: referencePortrait(497, 340),
   },
   {
     id: 'backend',
@@ -82,6 +68,5 @@ export const members: TeamMember[] = [
       fa: 'پشت صحنهٔ محصولات را می‌سازد؛ سرویس‌هایی منظم و قابل اتکا که همراه کسب‌وکار رشد می‌کنند.',
       en: 'Builds the reliable services behind the scenes, giving every product a solid foundation to grow.',
     },
-    image: referencePortrait(1039, 340),
   },
 ]

@@ -21,7 +21,7 @@ export function StudioStack() {
 
       <section id="project-ticker" lang="fa" aria-label="نمونه کار" className="border-b border-brand/15">
         <div dir="ltr" className="@container overflow-hidden mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-          <div className="project-ticker flex w-max items-center py-5 sm:py-7">
+          <div className="motion-safe:animate-[project-ticker_28s_linear_infinite] motion-safe:hover:[animation-play-state:paused] flex w-max items-center py-5 sm:py-7">
             {[0, 1].map((copy) => (
               <ul
                 key={copy}

@@ -64,7 +64,7 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault()
-      const step = (event.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1)
+      const step = event.key === 'ArrowRight' ? 1 : -1
       select(selectedIndex + step, true)
     } else if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault()
@@ -137,10 +137,10 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
               <p dir="ltr" className="w-fit font-mono text-xs text-[#8d849d]"><span data-spotlight-counter className="font-bold text-brand">{String(selectedIndex + 1).padStart(2, '0')}</span><span className="px-2 text-[#d0c7dc]">/</span>{String(members.length).padStart(2, '0')}</p>
             </div>
 
-            <div className="absolute -bottom-5 end-5 flex overflow-hidden rounded-full border border-[#7959ee] bg-brand text-white shadow-[0_6px_15px_-6px_#6144e699]">
-              <button type="button" data-spotlight-previous aria-label={text.previous} aria-controls="team-spotlight-profile" className="grid h-10 w-12 place-items-center transition-colors hover:bg-white/15 motion-reduce:transition-none" onClick={() => select(selectedIndex - 1)}><Icon name="arrow" className={`size-5 ${rtl ? '' : 'rotate-180'}`} /></button>
+            <div dir="ltr" className={`absolute -bottom-5 ${rtl ? 'left-5' : 'right-5'} flex overflow-hidden rounded-full border border-[#7959ee] bg-brand text-white shadow-[0_6px_15px_-6px_#6144e699]`}>
+              <button type="button" data-spotlight-previous aria-label={text.previous} aria-controls="team-spotlight-profile" className="grid h-10 w-12 place-items-center transition-colors hover:bg-white/15 motion-reduce:transition-none" onClick={() => select(selectedIndex - 1)}><Icon name="arrow" className="size-5 rotate-180" /></button>
               <span aria-hidden="true" className="my-2 w-px bg-white/25" />
-              <button type="button" data-spotlight-next aria-label={text.next} aria-controls="team-spotlight-profile" className="grid h-10 w-12 place-items-center transition-colors hover:bg-white/15 motion-reduce:transition-none" onClick={() => select(selectedIndex + 1)}><Icon name="arrow" className={`size-5 ${rtl ? 'rotate-180' : ''}`} /></button>
+              <button type="button" data-spotlight-next aria-label={text.next} aria-controls="team-spotlight-profile" className="grid h-10 w-12 place-items-center transition-colors hover:bg-white/15 motion-reduce:transition-none" onClick={() => select(selectedIndex + 1)}><Icon name="arrow" className="size-5" /></button>
             </div>
           </article>
 

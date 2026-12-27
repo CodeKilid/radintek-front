@@ -30,7 +30,7 @@ const spotlightCopy = {
 export function TeamSpotlight({ locale }: { locale: Locale }) {
   const text = spotlightCopy[locale]
   const rtl = locale === 'fa'
-  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [selectedIndex, setSelectedIndex] = useState(() => Math.max(0, members.findIndex(member => member.image)))
   const profileRef = useRef<HTMLElement>(null)
   const thumbnailsRef = useRef<HTMLUListElement>(null)
   const selected = members[selectedIndex]

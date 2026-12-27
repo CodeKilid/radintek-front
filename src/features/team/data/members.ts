@@ -1,4 +1,6 @@
 import type { Locale } from '../../../app/i18n/copy'
+import developerOne from '../../../assets/team/developer-1.webp'
+import developerTwo from '../../../assets/team/developer-2.webp'
 
 type LocalizedText = Record<Locale, string>
 
@@ -53,6 +55,7 @@ export const members: TeamMember[] = [
   },
   {
     id: 'frontend',
+    image: { src: developerOne },
     name: { fa: 'سارا محمدی', en: 'Sara Mohammadi' },
     role: { fa: 'توسعه‌دهنده فرانت‌اند', en: 'Frontend developer' },
     description: {
@@ -62,6 +65,7 @@ export const members: TeamMember[] = [
   },
   {
     id: 'backend',
+    image: { src: developerTwo },
     name: { fa: 'علی مرادی', en: 'Ali Moradi' },
     role: { fa: 'توسعه‌دهنده بک‌اند', en: 'Backend developer' },
     description: {

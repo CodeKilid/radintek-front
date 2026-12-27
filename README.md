@@ -55,7 +55,8 @@ src/
 │   │       └── capabilities.ts
 │   └── team/
 │       ├── components/
-│       │   └── TeamOrbit.tsx
+│       │   ├── TeamPortrait.tsx
+│       │   └── TeamSpotlight.tsx
 │       └── data/
 │           └── members.ts
 ├── index.css
@@ -67,12 +68,18 @@ src/
 and data. `HomePage` composes the landing page sections, and `MainLayout` handles
 language switching, section navigation, and the shared dialog.
 
-The orbiting team section lives in `features/team/`. Its sample names, translated
+The team section lives in `features/team/`. Its sample names, translated
 bios, roles, and portrait settings are in `features/team/data/members.ts`.
 Replace those profiles with the real team before publishing. The current portraits
 come from the supplied reference image; an individual photo only needs an
-`image.src` (omit `position` and `size`). The orbit pauses while a profile is open,
-supports hover, keyboard focus, and tap, and respects reduced motion preferences.
+`image.src` (omit `position` and `size`).
+
+`TeamSpotlight` renders the team section at `#team`: a faded portrait,
+oversized member name, profile card, and selectable grayscale thumbnails.
+Previous/next controls wrap through all members;
+arrow keys, Home, and End also navigate while the section has focus. On smaller
+screens, the thumbnails appear in a scrollable row below the profile. Transitions
+respect reduced motion preferences.
 
 The site currently has one page with section links, so it does not need a routing
 library or additional route pages. Styling uses Tailwind classes in components;

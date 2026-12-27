@@ -85,20 +85,3 @@ export const members: TeamMember[] = [
     image: referencePortrait(1039, 340),
   },
 ]
-
-export const teamCopy = {
-  fa: {
-    titleStart: 'با تیم', brand: 'رادین تک', titleEnd: 'آشنا شوید',
-    subtitle: 'تخصص‌های متفاوت، یک هدف مشترک؛ ساختن ایده‌های بزرگ شما.',
-    hint: 'برای آشنایی بیشتر، روی هر تصویر مکث کنید یا بزنید.',
-    pause: 'توقف حرکت', resume: 'ادامهٔ حرکت', close: 'بستن معرفی',
-    together: 'ایدهٔ بعدی را با هم بسازیم', people: 'اعضای تیم رادین تک',
-  },
-  en: {
-    titleStart: 'Meet the minds at', brand: 'Radin Tek', titleEnd: '',
-    subtitle: 'Different talents. One shared purpose. Bringing your next big idea to life.',
-    hint: 'Hover over or tap a face to get to know us.',
-    pause: 'Pause orbit', resume: 'Resume orbit', close: 'Close profile',
-    together: 'Let’s build your next idea', people: 'The Radin Tek team',
-  },
-} satisfies Record<Locale, Record<string, string>>

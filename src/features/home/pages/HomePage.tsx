@@ -3,7 +3,7 @@ import { Hero } from '../components/Hero'
 import { SelectedWorks } from '../../projects/components/SelectedWorks'
 import { Services } from '../../services/components/Services'
 import { ProjectConfigurator } from '../../project-request/components/ProjectConfigurator'
-import { TeamOrbit } from '../../team/components/TeamOrbit'
+import { TeamSpotlight } from '../../team/components/TeamSpotlight'
 
 type HomePageProps = {
   labels: SiteCopy
@@ -17,7 +17,7 @@ export function HomePage({ labels, locale, onOpenPanel }: HomePageProps) {
       <Hero labels={labels} onOpenPanel={onOpenPanel} />
       <SelectedWorks locale={locale} onContact={() => onOpenPanel('contact')} />
       <Services locale={locale} onStartProject={() => onOpenPanel('contact')} />
-      <TeamOrbit locale={locale} />
+      <TeamSpotlight locale={locale} />
       <ProjectConfigurator locale={locale} onRequireLogin={() => onOpenPanel('login')} />
     </>
   )

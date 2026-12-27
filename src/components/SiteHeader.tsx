@@ -2,7 +2,7 @@ import radinLogo from '../assets/radin-logo-128.webp'
 import type { Locale, Panel, SiteCopy } from '../app/i18n/copy'
 import { Icon } from './Icon'
 
-const navigation = ['work', 'services', 'articles', 'contact'] as const
+const navigation = ['work', 'services', 'team', 'articles', 'contact'] as const
 const utilityButton = 'min-h-9 items-center justify-center gap-1.5 rounded-full border border-ink/8 px-2.5 text-[11px] font-semibold text-ink hover:bg-brand/5 xl:min-h-10 xl:px-3 xl:text-xs 2xl:min-h-11'
 
 type SiteHeaderProps = {

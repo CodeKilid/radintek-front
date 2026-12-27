@@ -27,6 +27,14 @@ export default {
         navbar: "0 16px 32px -17px #5940b454"
       },
       keyframes: {
+        "team-orbit": {
+          from: { "offset-distance": "var(--orbit-start)" },
+          to: { "offset-distance": "calc(var(--orbit-start) + 100%)" }
+        },
+        "team-profile-enter": {
+          from: { opacity: "0", scale: ".97" },
+          to: { opacity: "1", scale: "1" }
+        },
         "project-ticker": {
           to: {
             translate: "-50% 0"

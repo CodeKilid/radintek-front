@@ -8,6 +8,7 @@ const sections = [
   { id: 'process', fa: 'فرایند همکاری', en: 'Our process' },
   { id: 'selected-works', fa: 'نمونه‌کارها', en: 'Selected work' },
   { id: 'services', fa: 'خدمات', en: 'Services' },
+  { id: 'team', fa: 'تیم ما', en: 'Our team' },
   { id: 'project-configurator', fa: 'شروع پروژه', en: 'Start a project' },
 ] as const
 

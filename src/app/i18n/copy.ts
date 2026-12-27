@@ -1,4 +1,4 @@
-export type Panel = "work" | "services" | "articles" | "contact" | "login";
+export type Panel = "work" | "services" | "team" | "articles" | "contact" | "login";
 export type Locale = "fa" | "en";
 
 export const copy = {
@@ -41,6 +41,7 @@ export const copy = {
     nav: {
       work: "نمونه‌کارها",
       services: "خدمات",
+      team: "تیم ما",
       articles: "مقالات",
       contact: "تماس",
       login: "ورود",
@@ -48,6 +49,7 @@ export const copy = {
     panels: {
       work: "نمونه‌کارها به‌زودی در این بخش قرار می‌گیرند.",
       services: "طراحی سایت، فروشگاه اینترنتی، اپلیکیشن و وب‌اپ.",
+      team: "با اعضای تیم رادین تک آشنا شوید.",
       articles: "مقاله‌ها به‌زودی در این بخش منتشر می‌شوند.",
       contact: "رزرو آنلاین جلسه هنوز فعال نشده است.",
       login: "ورود به حساب کاربری هنوز فعال نشده است.",
@@ -92,6 +94,7 @@ export const copy = {
     nav: {
       work: "Our work",
       services: "Services",
+      team: "Our team",
       articles: "Articles",
       contact: "Contact",
       login: "Log in",
@@ -99,6 +102,7 @@ export const copy = {
     panels: {
       work: "Project case studies are coming soon.",
       services: "Website, online store, app, and web app design.",
+      team: "Meet the people at Radin Tek.",
       articles: "Articles are coming soon.",
       contact: "Online booking is not available yet.",
       login: "Account access is not available yet.",

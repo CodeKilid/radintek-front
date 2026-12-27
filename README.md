@@ -47,12 +47,17 @@ src/
 │   │   │   └── ProjectConfigurator.tsx
 │   │   └── data/
 │   │       └── projectOptions.ts
-│   └── services/
+│   ├── services/
+│   │   ├── components/
+│   │   │   ├── CapabilityArtwork.tsx
+│   │   │   └── Services.tsx
+│   │   └── data/
+│   │       └── capabilities.ts
+│   └── team/
 │       ├── components/
-│       │   ├── CapabilityArtwork.tsx
-│       │   └── Services.tsx
+│       │   └── TeamOrbit.tsx
 │       └── data/
-│           └── capabilities.ts
+│           └── members.ts
 ├── index.css
 └── main.tsx
 ```
@@ -61,6 +66,13 @@ src/
 `components/` contains shared UI; `features/` groups each existing feature's UI
 and data. `HomePage` composes the landing page sections, and `MainLayout` handles
 language switching, section navigation, and the shared dialog.
+
+The orbiting team section lives in `features/team/`. Its sample names, translated
+bios, roles, and portrait settings are in `features/team/data/members.ts`.
+Replace those profiles with the real team before publishing. The current portraits
+come from the supplied reference image; an individual photo only needs an
+`image.src` (omit `position` and `size`). The orbit pauses while a profile is open,
+supports hover, keyboard focus, and tap, and respects reduced motion preferences.
 
 The site currently has one page with section links, so it does not need a routing
 library or additional route pages. Styling uses Tailwind classes in components;

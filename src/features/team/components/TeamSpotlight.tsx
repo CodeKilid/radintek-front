@@ -100,11 +100,11 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
           <span aria-hidden="true" className="mt-1 hidden items-center gap-2 rounded-full border border-[#e9e3f0] bg-white/70 px-3 py-1.5 font-mono text-[10px] tracking-[1px] text-muted sm:inline-flex"><span className="size-1.5 rounded-full bg-brand/65" />RADIN TEK</span>
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-43 z-0 overflow-hidden text-center sm:top-35">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-37 z-0 overflow-hidden text-center sm:top-29">
           <p key={`${selected.id}-${locale}`} data-spotlight-backdrop-name className="whitespace-nowrap px-4 text-[clamp(64px,11vw,156px)] leading-[1.2] font-black tracking-[-3px] text-[#eeebf3] motion-safe:animate-[team-profile-enter_.35s_ease-out] sm:tracking-[-5px]">{selected.name[locale]}</p>
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute top-30 left-1/2 z-1 aspect-square w-[min(100%,400px)] -translate-x-1/2 [mask-image:linear-gradient(#000_45%,transparent_95%)] sm:top-6 sm:w-[min(64%,600px)]">
+        <div aria-hidden="true" className="pointer-events-none absolute top-24 left-1/2 z-1 aspect-square w-[min(100%,400px)] -translate-x-1/2 [mask-image:linear-gradient(#000_45%,transparent_95%)] sm:top-0 sm:w-[min(64%,600px)]">
           <div className="size-full bg-[#fcfbfe] [mask-image:radial-gradient(ellipse_65%_75%_at_50%_40%,#000_25%,transparent_73%)]">
             <div className="size-full opacity-30 grayscale">
               <TeamPortrait key={selected.id} member={selected} locale={locale} decorative className="motion-safe:animate-[team-profile-enter_.4s_ease-out]" />
@@ -112,32 +112,32 @@ export function TeamSpotlight({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="relative z-5 mt-45 grid items-center gap-5 px-5 pb-10 sm:mt-55 sm:px-10 lg:mt-55 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:gap-6 lg:pb-20" dir="ltr">
+        <div className="relative z-5 mt-45 grid items-center gap-5 px-5 pb-10 sm:mt-55 sm:px-10 lg:mt-55 lg:grid-cols-[minmax(0,1fr)_300px_minmax(0,1fr)] lg:gap-6 lg:pb-20" dir="ltr">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[calc(50%-40px)] hidden border-t border-dashed border-[#d8d0e2] lg:block" />
 
           <ul aria-label={text.choose} className="relative hidden items-center justify-around gap-2 lg:flex">
             {neighbors.slice(0, 2).map(index => <li key={members[index].id}>{thumbnail(members[index], index)}</li>)}
           </ul>
 
-          <article id="team-spotlight-profile" ref={profileRef} tabIndex={0} aria-label={text.profile} className="relative mx-auto w-full max-w-90 rounded-[16px] border border-[#ece5f5] bg-white p-6 text-start shadow-[0_12px_40px_-15px_#7052b640]" dir={rtl ? 'rtl' : 'ltr'}>
+          <article id="team-spotlight-profile" ref={profileRef} tabIndex={0} aria-label={text.profile} className="relative mx-auto w-full max-w-75 rounded-[14px] border border-[#ece5f5] bg-white p-5 text-start shadow-[0_12px_40px_-15px_#7052b640]" dir={rtl ? 'rtl' : 'ltr'}>
             <div aria-live="polite" aria-atomic="true" className="motion-reduce:[&_*]:animate-none">
               <div key={selected.id} data-spotlight-profile-content className="relative motion-safe:animate-[team-profile-enter_.25s_ease-out]">
-                <div className="absolute -top-12 start-0 size-24 overflow-hidden rounded-[10px] border-4 border-white bg-[#f0eaf8] shadow-[0_6px_18px_-8px_#4f32704d]">
+                <div className="absolute -top-10 start-0 size-20 overflow-hidden rounded-[10px] border-4 border-white bg-[#f0eaf8] shadow-[0_6px_18px_-8px_#4f32704d]">
                   <TeamPortrait member={selected} locale={locale} />
                 </div>
-                <div className="min-h-19 ps-28">
-                  <h3 data-spotlight-name className="text-[21px] leading-[1.4] font-extrabold text-ink">{selected.name[locale]}</h3>
+                <div className="min-h-16 ps-24">
+                  <h3 data-spotlight-name className="text-[19px] leading-[1.4] font-extrabold text-ink">{selected.name[locale]}</h3>
                   <p data-spotlight-role className="mt-1.5 text-xs leading-5 text-brand">{selected.role[locale]}</p>
                 </div>
-                <p data-spotlight-description className="mt-3 min-h-24 text-[13px] leading-6 text-muted">{selected.description[locale]}</p>
+                <p data-spotlight-description className="mt-2 min-h-18 text-[13px] leading-[22px] text-muted">{selected.description[locale]}</p>
               </div>
             </div>
 
-            <div className="mt-3 border-t border-[#eee8f5] pt-3">
+            <div className="mt-2 border-t border-[#eee8f5] pt-2.5">
               <p dir="ltr" className="w-fit font-mono text-xs text-[#8d849d]"><span data-spotlight-counter className="font-bold text-brand">{String(selectedIndex + 1).padStart(2, '0')}</span><span className="px-2 text-[#d0c7dc]">/</span>{String(members.length).padStart(2, '0')}</p>
             </div>
 
-            <div className="absolute -bottom-5 end-6 flex overflow-hidden rounded-full border border-[#7959ee] bg-brand text-white shadow-[0_6px_15px_-6px_#6144e699]">
+            <div className="absolute -bottom-5 end-5 flex overflow-hidden rounded-full border border-[#7959ee] bg-brand text-white shadow-[0_6px_15px_-6px_#6144e699]">
               <button type="button" data-spotlight-previous aria-label={text.previous} aria-controls="team-spotlight-profile" className="grid h-10 w-12 place-items-center transition-colors hover:bg-white/15 motion-reduce:transition-none" onClick={() => select(selectedIndex - 1)}><Icon name="arrow" className={`size-5 ${rtl ? '' : 'rotate-180'}`} /></button>
               <span aria-hidden="true" className="my-2 w-px bg-white/25" />
               <button type="button" data-spotlight-next aria-label={text.next} aria-controls="team-spotlight-profile" className="grid h-10 w-12 place-items-center transition-colors hover:bg-white/15 motion-reduce:transition-none" onClick={() => select(selectedIndex + 1)}><Icon name="arrow" className={`size-5 ${rtl ? 'rotate-180' : ''}`} /></button>

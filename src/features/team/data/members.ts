@@ -1,6 +1,6 @@
 import type { Locale } from '../../../app/i18n/copy'
-import developerOne from '../../../assets/team/developer-1.webp'
-import developerTwo from '../../../assets/team/developer-2.webp'
+import developerOne from '../../../assets/team/alireza-black-hoodie-full.svg'
+import developerTwo from '../../../assets/team/friend-blue-hoodie-full.svg'
 
 type LocalizedText = Record<Locale, string>
 

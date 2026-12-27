@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ChatWidget } from './components/ChatWidget'
 import { Hero } from './components/Hero'
 import { Icon } from './components/Icon'
+import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { SelectedWorks } from './components/SelectedWorks'
 import { Services } from './components/Services'
@@ -59,6 +60,7 @@ function App() {
         <p className="mt-3 leading-relaxed text-muted">{labels.panels[panel]}</p>
       </dialog>
     </div>
+    <SiteFooter labels={labels} locale={locale} />
     <SectionIndex locale={locale} />
     </>
   )

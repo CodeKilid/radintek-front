@@ -80,14 +80,35 @@ export function SiteHeader({ labels, locale, onToggleLocale, onOpenPanel, onSele
         <Icon name={mobileOpen ? 'close' : 'menu'} className="size-4" />
       </button>
 
+      <div className={`${mobileOpen ? 'max-lg:block' : 'max-lg:hidden'} max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:z-10 max-lg:mt-2 max-lg:max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom))] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-2xl max-lg:border max-lg:border-white/90 max-lg:bg-[#fcfaff] max-lg:p-2 max-lg:shadow-card`}>
+        <nav id="header-navigation" aria-label={labels.menu} className="grid gap-1 lg:flex lg:min-h-14 lg:items-center lg:gap-5 lg:rounded-full lg:border lg:border-white/75 lg:bg-white/35 lg:px-5 lg:shadow-[inset_0_1px_0_#ffffff66] xl:gap-9 xl:px-6">
+          {navigation.map((panel) => panel === 'services' ? (
+            <div key={panel}>
+              <button ref={servicesTrigger} type="button" aria-expanded={servicesOpen} aria-controls="services-dropdown" onClick={() => setServicesOpen(!servicesOpen)} className={`${navButton} w-full aria-expanded:text-brand`}>
+                {labels.nav[panel]}
+                <Icon name="chevron" className={`size-3 ${servicesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <ServicesDropdown locale={locale} open={servicesOpen} onOpenPanel={openPanel} onSelectService={(capability) => {
+                closeNavigation()
+                onSelectService(capability)
+              }} />
+            </div>
+          ) : (
+            <button key={panel} type="button" onClick={() => openPanel(panel)} className={`${navButton} ${panel === 'login' ? 'lg:hidden' : ''}`}>
+              {labels.nav[panel]}
+            </button>
+          ))}
+        </nav>
+      </div>
+
       <div className="relative flex shrink-0 items-center gap-1 min-[375px]:gap-1.5 lg:gap-2.5">
         <button type="button" onClick={onToggleLocale} aria-label={labels.language} className={`${utilityButton} inline-flex bg-white/15 hover:bg-white/60`}>
           <Icon name="globe" className="size-3 lg:size-3.5" />
           <span lang={locale === 'fa' ? 'en' : 'fa'}>{locale === 'fa' ? 'EN' : 'فا'}</span>
         </button>
-        <button type="button" onClick={() => onOpenPanel('login')} aria-label={labels.nav.login} className={`${utilityButton} inline-flex bg-white/95 hover:bg-white`}>
+        <button type="button" onClick={() => openPanel('login')} className={`${utilityButton} hidden bg-white/95 hover:bg-white lg:inline-flex`}>
           <Icon name="user" className="size-4" />
-          <span className="hidden lg:inline">{labels.nav.login}</span>
+          {labels.nav.login}
         </button>
         <button type="button" onClick={() => openPanel('contact')} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#15131d] py-1 ps-1 pe-2.5 text-[11px] font-bold text-white hover:bg-[#2b2345] lg:min-h-12 lg:gap-2.5 lg:ps-2 lg:pe-5 lg:text-sm">
           <span className="grid size-6 place-items-center rounded-full bg-brand ring-1 ring-white/15 lg:size-8">

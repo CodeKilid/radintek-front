@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { ChatWidget } from '../../components/ChatWidget'
 import { Icon } from '../../components/Icon'
+import { MobileNavigation } from '../../components/MobileNavigation'
 import { SiteFooter } from '../../components/SiteFooter'
 import { SiteHeader } from '../../components/SiteHeader'
 import { SectionIndex } from '../../components/SectionIndex'
@@ -91,7 +92,10 @@ export function MainLayout({ page: Page, isHome }: MainLayoutProps) {
         <main>
           <Page labels={labels} locale={locale} onOpenPanel={openPanel} capabilitySelection={capabilitySelection} />
         </main>
-        <ChatWidget labels={labels} onOpenPanel={openPanel} />
+        <div dir="ltr" className="fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-end gap-2.5 lg:inset-x-auto lg:bottom-3.5 lg:left-[max(var(--page-gutter),calc((100%-var(--page-max-width))/2))] lg:m-0 lg:max-w-none">
+          <ChatWidget labels={labels} onOpenPanel={openPanel} />
+          <MobileNavigation labels={labels} locale={locale} onOpenPanel={openPanel} />
+        </div>
 
         <dialog ref={dialog} aria-labelledby="panel-title" className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-white p-6 text-ink shadow-card backdrop:bg-ink/35">
           <div className="flex items-start justify-between gap-3">

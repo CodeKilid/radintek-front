@@ -24,6 +24,6 @@ export const projects = [
 export type Project = (typeof projects)[number]
 
 export const projectCopy = {
-  fa: { title: 'کارهایی که به آن‌ها افتخار می‌کنیم', all: 'همه پروژه‌ها', close: 'بستن پیش‌نمایش پروژه', preview: 'پیش‌نمایش پروژه', contact: 'شما هم پروژه‌ای در ذهن دارید؟', action: 'درباره پروژه‌تان صحبت کنیم', categories: { app: 'وب‌اپ و پلتفرم', store: 'فروشگاه آنلاین', brand: 'برند', health: 'درمانی', academy: 'آموزشی' } },
-  en: { title: 'Work we’re proud of', all: 'All projects', close: 'Close project preview', preview: 'Project preview', contact: 'Have a project in mind?', action: 'Let’s talk about your project', categories: { app: 'Web app & platform', store: 'Online store', brand: 'Brand', health: 'Healthcare', academy: 'Education' } },
+  fa: { title: 'کارهایی که به آن‌ها افتخار می‌کنیم', all: 'مشاهدهٔ همهٔ پروژه‌ها', close: 'بستن پیش‌نمایش پروژه', preview: 'پیش‌نمایش پروژه', contact: 'شما هم پروژه‌ای در ذهن دارید؟', action: 'درباره پروژه‌تان صحبت کنیم', categories: { app: 'وب‌اپ و پلتفرم', store: 'فروشگاه آنلاین', brand: 'برند', health: 'درمانی', academy: 'آموزشی' } },
+  en: { title: 'Work we’re proud of', all: 'See all projects', close: 'Close project preview', preview: 'Project preview', contact: 'Have a project in mind?', action: 'Let’s talk about your project', categories: { app: 'Web app & platform', store: 'Online store', brand: 'Brand', health: 'Healthcare', academy: 'Education' } },
 }

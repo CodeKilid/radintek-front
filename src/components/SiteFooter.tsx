@@ -33,7 +33,7 @@ export function SiteFooter({
       <div className="@container w-[min(1280px,_calc(100%_-_2_*_clamp(16px,_5.5vw,_90px)))] mx-auto pt-[clamp(36px,_5vw,_76px)] pb-[clamp(72px,_6vw,_112px)]">
         <div className="grid grid-cols-[minmax(0,_1.65fr)_minmax(0,_.8fr)_minmax(0,_1fr)] gap-[clamp(24px,_5vw,_80px)] max-[641px]:grid-cols-2 max-[641px]:gap-y-6.5 max-[641px]:gap-x-4">
           <div className="[&_p]:max-w-[34ch] [&_p]:mt-[15px] [&_p]:text-[#c1b6d2] [&_p]:leading-[1.85] max-[641px]:col-span-full">
-            <a href="#intro" className="inline-flex items-center gap-3 text-[23px] font-extrabold [&_img]:flex-none [&_img]:rounded-[9px]">
+            <a href="/#intro" className="inline-flex items-center gap-3 text-[23px] font-extrabold [&_img]:flex-none [&_img]:rounded-[9px]">
               <img src={radinLogo} alt="" width="36" height="36" />
               {labels.brand}
             </a>
@@ -44,23 +44,23 @@ export function SiteFooter({
             <h2 id="footer-navigation">{text.navigation}</h2>
             <ul>
               <li>
-                <a href="#selected-works">{labels.nav.work}</a>
+                <a href="/#selected-works">{labels.nav.work}</a>
               </li>
               <li>
-                <a href="#services">{labels.nav.services}</a>
+                <a href="/#services">{labels.nav.services}</a>
               </li>
               <li>
-                <a href="#process">{text.process}</a>
+                <a href="/#process">{text.process}</a>
               </li>
               <li>
-                <a href="#team">{text.team}</a>
+                <a href="/#team">{text.team}</a>
               </li>
             </ul>
           </nav>
 
           <div>
             <h2>{text.contact}</h2>
-            <a href="#project-configurator" className="inline-flex min-h-11 items-center gap-2 py-2 px-3.5 rounded-[12px] bg-[#e1d3ff] text-[#25173f] font-extrabold hover:bg-[#f2eaff]">
+            <a href="/#project-configurator" className="inline-flex min-h-11 items-center gap-2 py-2 px-3.5 rounded-[12px] bg-[#e1d3ff] text-[#25173f] font-extrabold hover:bg-[#f2eaff]">
               {labels.start}
               <Icon name="up" className="size-4 shrink-0 rtl:-scale-x-100" />
             </a>
@@ -71,7 +71,7 @@ export function SiteFooter({
           <small dir="ltr">
             © {new Date().getFullYear()} {labels.brand}
           </small>
-          <a href="#intro">
+          <a href="#top">
             {text.backToTop}
             <Icon name="arrow" className="size-4 -rotate-90" />
           </a>

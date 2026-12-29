@@ -1,13 +1,14 @@
-import { useRef, useState, type ComponentType } from 'react'
+import { useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { ChatWidget } from '../../components/ChatWidget'
 import { Icon } from '../../components/Icon'
 import { SiteFooter } from '../../components/SiteFooter'
 import { SiteHeader } from '../../components/SiteHeader'
 import { SectionIndex } from '../../components/SectionIndex'
-import type { CapabilitySelection } from '../../features/services/data/capabilities'
+import { capabilities, type CapabilityId, type CapabilitySelection } from '../../features/services/data/capabilities'
 import { copy, type Locale, type Panel, type SiteCopy } from '../i18n/copy'
 
 type MainLayoutProps = {
+  isHome: boolean
   page: ComponentType<{
     labels: SiteCopy
     locale: Locale
@@ -23,16 +24,41 @@ const sectionIds: Partial<Record<Panel, string>> = {
   contact: 'project-configurator',
 }
 
-export function MainLayout({ page: Page }: MainLayoutProps) {
-  const [locale, setLocale] = useState<Locale>('fa')
+export function MainLayout({ page: Page, isHome }: MainLayoutProps) {
+  const [locale, setLocale] = useState<Locale>(() => {
+    try {
+      return sessionStorage.getItem('radintek-locale') === 'en' ? 'en' : 'fa'
+    } catch {
+      return 'fa'
+    }
+  })
   const [panel, setPanel] = useState<Panel>('contact')
-  const [capabilitySelection, setCapabilitySelection] = useState<CapabilitySelection | null>(null)
+  const [capabilitySelection, setCapabilitySelection] = useState<CapabilitySelection | null>(() => {
+    if (!isHome) return null
+    const requested = new URLSearchParams(window.location.search).get('capability')
+    const capability = capabilities.find(({ id }) => id === requested)
+    return capability ? { id: capability.id } : null
+  })
   const dialog = useRef<HTMLDialogElement>(null)
   const labels = copy[locale]
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale
+    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr'
+  }, [locale])
+
+  useLayoutEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1))
+    section?.scrollIntoView()
+  }, [])
 
   function openPanel(nextPanel: Panel) {
     const sectionId = sectionIds[nextPanel]
     if (sectionId) {
+      if (!isHome) {
+        window.location.assign(`/#${sectionId}`)
+        return
+      }
       const section = document.getElementById(sectionId)
       const header = document.querySelector('header')
       const offset = header ? header.getBoundingClientRect().height + (parseFloat(getComputedStyle(header).top) || 0) + 16 : 16
@@ -45,15 +71,23 @@ export function MainLayout({ page: Page }: MainLayoutProps) {
 
   function toggleLocale() {
     const nextLocale = locale === 'fa' ? 'en' : 'fa'
-    document.documentElement.lang = nextLocale
-    document.documentElement.dir = nextLocale === 'fa' ? 'rtl' : 'ltr'
     setLocale(nextLocale)
+    try {
+      sessionStorage.setItem('radintek-locale', nextLocale)
+    } catch {
+      // The current page can still switch languages if storage is unavailable.
+    }
+  }
+
+  function selectService(id: CapabilityId) {
+    if (isHome) setCapabilitySelection({ id })
+    else window.location.assign(`/?capability=${id}`)
   }
 
   return (
     <>
-      <div className="@container mx-auto w-[calc(100%-2*var(--page-gutter))] max-w-(--page-max-width) [--page-gutter:clamp(0.75rem,2.1vw,2rem)] [--page-max-width:1440px] lg:[--page-gutter:max(3.5rem,2.1vw)] lg:[--page-max-width:var(--container-5xl)] xl:[--page-max-width:var(--container-7xl)] 2xl:[--page-max-width:1440px]">
-        <SiteHeader labels={labels} locale={locale} onToggleLocale={toggleLocale} onOpenPanel={openPanel} onSelectService={(id) => setCapabilitySelection({ id })} />
+      <div id="top" className="@container mx-auto w-[calc(100%-2*var(--page-gutter))] max-w-(--page-max-width) [--page-gutter:clamp(0.75rem,2.1vw,2rem)] [--page-max-width:1440px] lg:[--page-gutter:max(3.5rem,2.1vw)] lg:[--page-max-width:var(--container-5xl)] xl:[--page-max-width:var(--container-7xl)] 2xl:[--page-max-width:1440px]">
+        <SiteHeader labels={labels} locale={locale} onToggleLocale={toggleLocale} onOpenPanel={openPanel} onSelectService={selectService} />
         <main>
           <Page labels={labels} locale={locale} onOpenPanel={openPanel} capabilitySelection={capabilitySelection} />
         </main>
@@ -72,7 +106,7 @@ export function MainLayout({ page: Page }: MainLayoutProps) {
         </dialog>
       </div>
       <SiteFooter labels={labels} locale={locale} />
-      <SectionIndex locale={locale} />
+      {isHome && <SectionIndex locale={locale} />}
     </>
   )
 }

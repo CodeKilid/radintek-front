@@ -68,7 +68,7 @@ export function SiteHeader({ labels, locale, onToggleLocale, onOpenPanel, onSele
     <header ref={header} onKeyDown={handleEscape} onBlur={(event) => {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeNavigation()
     }} className={`sticky top-1.5 ${mobileOpen || servicesOpen ? 'z-40' : 'z-20'} mt-1.5 flex min-h-14 items-center justify-between gap-1.5 px-2 before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:border before:border-white/85 before:bg-white/45 before:shadow-navbar before:backdrop-blur-xl min-[375px]:gap-2 min-[375px]:px-2.5 sm:px-4 lg:min-h-[4.5rem] lg:px-6`}>
-      <a href="./" className="relative inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-1 text-xs leading-none font-extrabold text-ink hover:text-brand min-[375px]:gap-2 lg:gap-2.5 lg:text-lg">
+      <a href="/" className="relative inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-1 text-xs leading-none font-extrabold text-ink hover:text-brand min-[375px]:gap-2 lg:gap-2.5 lg:text-lg">
         <img src={radinLogo} alt="" width="28" height="28" className="size-5 shrink-0 rounded-md min-[375px]:size-6 lg:size-7" />
         <span>{locale === 'en' ? 'radintek' : labels.brand}</span>
       </a>

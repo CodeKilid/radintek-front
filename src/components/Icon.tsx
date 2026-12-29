@@ -21,6 +21,10 @@ const paths = {
   trend: <path d="m3 17 6-6 4 4 8-8m-6 0h6v6" />,
   pin: <><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
   building: <path d="M3 21h18M5 21V6l8-3v18m0-12h6v12M8 9h2m-2 4h2m-2 4h2m6-4h1m-1 4h1" />,
+  hourglass: <path d="M5 2h14M5 22h14M7 2v3c0 3 2 5 5 7-3 2-5 4-5 7v3M17 2v3c0 3-2 5-5 7 3 2 5 4 5 7v3" />,
+  comment: <><path d="M7 3h10a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5h-3l-5 4v-4H7a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z" /><path d="M8 10h.01M12 10h.01M16 10h.01" strokeWidth="2.5" /></>,
+  bookmark: <path d="M6 22V5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v17l-6-4-6 4Z" />,
+  bookmarkAdd: <path d="M12 3H8a3 3 0 0 0-3 3v16l7-4 7 4V10m-3-5h6m-3-3v6" />,
 }
 
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths }) {

@@ -1,7 +1,9 @@
 import type { Locale } from '../../../app/i18n/copy'
+import aiExpert from '../../../assets/team/ai-expert.jpg'
 import developerOne from '../../../assets/team/developer1.webp'
 import developerTwo from '../../../assets/team/develper2.webp'
-import projectManager from '../../../assets/team/project-manager.webp'
+import projectManager from '../../../assets/team/project-manager.jpg'
+import techLead from '../../../assets/team/tech-lead.jpg'
 import uiUxManager from '../../../assets/team/ui-ux-manager.webp'
 
 type LocalizedText = Record<Locale, string>
@@ -31,7 +33,7 @@ export const members: TeamMember[] = [
   },
   {
     id: 'product',
-    image: { src: projectManager },
+    image: { src: projectManager, position: 'center top' },
     name: { fa: 'مهدی یدالهی', en: 'Mehdi Yadollahi' },
     role: { fa: 'مدیر پروژه', en: 'Project manager' },
     description: {
@@ -41,11 +43,22 @@ export const members: TeamMember[] = [
   },
   {
     id: 'technical-manager',
+    image: { src: techLead, position: 'center top' },
     name: { fa: 'نادر یدالهی', en: 'Nader Yadollahi' },
     role: { fa: 'مدیر فنی', en: 'Technical manager' },
     description: {
       fa: 'مسیر فنی پروژه‌ها را هدایت می‌کند و بر معماری نرم‌افزار، کیفیت اجرا و هماهنگی تیم توسعه نظارت دارد.',
       en: 'Guides technical decisions, software architecture, and development quality while keeping the engineering team aligned.',
+    },
+  },
+  {
+    id: 'ai-expert',
+    image: { src: aiExpert, position: 'center top' },
+    name: { fa: 'امیر رضا یعقوبی', en: 'Amir Reza Yaghoubi' },
+    role: { fa: 'متخصص هوش مصنوعی', en: 'AI expert' },
+    description: {
+      fa: 'راهکارهای هوش مصنوعی را از ایده تا اجرا توسعه می‌دهد؛ با تمرکز بر کاربردهای عملی، تحلیل داده و خودکارسازی فرایندها.',
+      en: 'Develops AI solutions from concept to delivery, focusing on practical applications, data analysis, and workflow automation.',
     },
   },
   {

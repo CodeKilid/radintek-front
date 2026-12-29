@@ -14,8 +14,8 @@ export const copy = {
     language: "Switch to English",
     menu: "منو",
     close: "بستن",
-    chat: "گفت‌وگو با رویی",
-    greeting: "سلام! من رویی‌ام.",
+    chat: "گفت‌وگو با رادینو",
+    greeting: "سلام! من رادینو هستم.",
     chatPrompt: "سوالی درباره‌ی پروژه‌ت داری؟",
     process: {
       label: "چرا رادین تک؟",
@@ -67,8 +67,8 @@ export const copy = {
     language: "تغییر زبان به فارسی",
     menu: "Menu",
     close: "Close",
-    chat: "Chat with Rooyi",
-    greeting: "Hi! I’m Rooyi.",
+    chat: "Chat with Radino",
+    greeting: "Hi! I’m Radino.",
     chatPrompt: "Have a question about your project?",
     process: {
       label: "Why Radin Tek?",

@@ -59,14 +59,14 @@ export function HeroArtwork() {
             <span className="size-[.8cqw] rounded-full bg-current" />
             <span className="size-[.8cqw] rounded-full bg-current" />
           </div>
-          <span className="text-muted">webso ~ zsh</span>
+          <span className="text-muted">radin ~ zsh</span>
         </div>
         <div className="p-[1.4cqw]">
-          <p><span className="motion-safe:animate-[terminal-type_8s_steps(21,_end)_infinite] inline-block whitespace-nowrap">$ webso deploy <span className="text-[#6555a0]">--prod</span></span></p>
+          <p><span className="motion-safe:animate-[terminal-type_8s_steps(21,_end)_infinite] inline-block whitespace-nowrap">$ radin deploy <span className="text-[#6555a0]">--prod</span></span></p>
           <div className="motion-safe:animate-[terminal-print_8s_steps(3,_end)_infinite]">
             <p><span className="text-emerald-700">✓</span> build &nbsp; 2.1s</p>
             <p><span className="text-emerald-700">✓</span> pwa · seo ready</p>
-            <p><span className="text-emerald-700">✓</span> live → webso.ir</p>
+            <p><span className="text-emerald-700">✓</span> live → radin.ir</p>
           </div>
         </div>
       </div>
@@ -86,11 +86,11 @@ export function HeroArtwork() {
 
       <div className={`${floatingCard} top-[63%] left-[5%] w-[20%] p-[1.55cqw] [--card-float-delay:-2.6s]`}>
         <div className="flex items-center justify-between gap-1">
-          <span className={caption}>ROOYI · AI AGENT</span>
+          <span className={caption}>RADINO · AI AGENT</span>
           <StatusDot />
         </div>
         <p dir="rtl" lang="fa" className="mt-[.65cqw] text-start text-[clamp(8px,1.5cqw,14px)] font-extrabold">به زودی</p>
-        <p dir="rtl" lang="fa" className="mt-[.3cqw] text-start text-[clamp(7px,1.02cqw,10px)] text-muted">دستیار هوشمند وبسو</p>
+        <p dir="rtl" lang="fa" className="mt-[.3cqw] text-start text-[clamp(7px,1.02cqw,10px)] text-muted">دستیار هوشمند رادین</p>
       </div>
 
       <div className={`${floatingCard} top-[62%] right-[6.5%] w-[19.5%] p-[1.55cqw] [--card-float-delay:-3.9s]`}>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import radinLogo from '../assets/radin-logo-128.webp'
 import type { Locale, Panel, SiteCopy } from '../app/i18n/copy'
 import { ServicesDropdown } from '../features/services/components/ServicesDropdown'
@@ -94,9 +94,17 @@ export function SiteHeader({ labels, locale, onToggleLocale, onOpenPanel, onSele
               }} />
             </div>
           ) : (
-            <button key={panel} type="button" onClick={() => openPanel(panel)} className={`${navButton} ${panel === 'login' ? 'lg:hidden' : ''}`}>
-              {labels.nav[panel]}
-            </button>
+            <Fragment key={panel}>
+              <button type="button" onClick={() => openPanel(panel)} className={`${navButton} ${panel === 'login' ? 'lg:hidden' : ''}`}>
+                {panel === 'contact' && locale === 'fa' ? 'ارتباط' : labels.nav[panel]}
+              </button>
+              {panel === 'contact' && (
+                <a href="tel:+989111000213" dir="ltr" aria-label={locale === 'fa' ? 'تماس با رادین تک: ۰۹۱۱ ۱۰۰ ۰۲۱۳' : 'Call Radin Tek: 0911 100 0213'} className="relative hidden min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-xs leading-none font-semibold text-muted tabular-nums hover:text-brand lg:inline-flex">
+                  <Icon name="phone" className="size-3" />
+                  <span>{locale === 'fa' ? '۰۹۱۱ ۱۰۰ ۰۲۱۳' : '0911 100 0213'}</span>
+                </a>
+              )}
+            </Fragment>
           ))}
         </nav>
       </div>

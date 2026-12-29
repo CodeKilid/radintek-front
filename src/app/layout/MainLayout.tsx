@@ -14,6 +14,13 @@ type MainLayoutProps = {
   }>
 }
 
+const sectionIds: Partial<Record<Panel, string>> = {
+  work: 'selected-works',
+  services: 'services',
+  team: 'team',
+  contact: 'project-configurator',
+}
+
 export function MainLayout({ page: Page }: MainLayoutProps) {
   const [locale, setLocale] = useState<Locale>('fa')
   const [panel, setPanel] = useState<Panel>('contact')
@@ -21,8 +28,8 @@ export function MainLayout({ page: Page }: MainLayoutProps) {
   const labels = copy[locale]
 
   function openPanel(nextPanel: Panel) {
-    if (nextPanel === 'work' || nextPanel === 'services' || nextPanel === 'contact') {
-      const sectionId = nextPanel === 'work' ? 'selected-works' : nextPanel === 'services' ? 'services' : 'project-configurator'
+    const sectionId = sectionIds[nextPanel]
+    if (sectionId) {
       const section = document.getElementById(sectionId)
       const header = document.querySelector('header')
       const offset = header ? header.getBoundingClientRect().height + (parseFloat(getComputedStyle(header).top) || 0) + 16 : 16

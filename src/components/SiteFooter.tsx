@@ -6,12 +6,14 @@ const footerCopy = {
   fa: {
     navigation: "نقشهٔ سایت",
     process: "فرایند همکاری",
+    team: "تیم ما",
     contact: "ارتباط با ما",
     backToTop: "بازگشت به بالا",
   },
   en: {
     navigation: "Sitemap",
     process: "Our process",
+    team: "Our team",
     contact: "Get in touch",
     backToTop: "Back to top",
   },
@@ -49,6 +51,9 @@ export function SiteFooter({
               </li>
               <li>
                 <a href="#process">{text.process}</a>
+              </li>
+              <li>
+                <a href="#team">{text.team}</a>
               </li>
             </ul>
           </nav>

@@ -47,12 +47,18 @@ src/
 │   │   │   └── ProjectConfigurator.tsx
 │   │   └── data/
 │   │       └── projectOptions.ts
-│   └── services/
+│   ├── services/
+│   │   ├── components/
+│   │   │   ├── CapabilityArtwork.tsx
+│   │   │   └── Services.tsx
+│   │   └── data/
+│   │       └── capabilities.ts
+│   └── team/
 │       ├── components/
-│       │   ├── CapabilityArtwork.tsx
-│       │   └── Services.tsx
+│       │   ├── TeamPortrait.tsx
+│       │   └── TeamSpotlight.tsx
 │       └── data/
-│           └── capabilities.ts
+│           └── members.ts
 ├── index.css
 └── main.tsx
 ```
@@ -61,6 +67,19 @@ src/
 `components/` contains shared UI; `features/` groups each existing feature's UI
 and data. `HomePage` composes the landing page sections, and `MainLayout` handles
 language switching, section navigation, and the shared dialog.
+
+The team section lives in `features/team/`. Its sample names, translated
+bios, roles, and portrait settings are in `features/team/data/members.ts`.
+Replace those profiles with the real team before publishing. Members use built-in
+portrait placeholders until an `image.src` is provided. An optional
+`image.position` controls the photo's crop.
+
+`TeamSpotlight` renders the team section at `#team`: a faded portrait,
+oversized member name, profile card, and selectable grayscale thumbnails.
+Previous/next controls wrap through all members;
+arrow keys, Home, and End also navigate while the section has focus. On smaller
+screens, the thumbnails appear in a scrollable row below the profile. Transitions
+respect reduced motion preferences.
 
 The site currently has one page with section links, so it does not need a routing
 library or additional route pages. Styling uses Tailwind classes in components;

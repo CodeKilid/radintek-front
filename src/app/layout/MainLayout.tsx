@@ -4,6 +4,7 @@ import { Icon } from '../../components/Icon'
 import { SiteFooter } from '../../components/SiteFooter'
 import { SiteHeader } from '../../components/SiteHeader'
 import { SectionIndex } from '../../components/SectionIndex'
+import type { CapabilitySelection } from '../../features/services/data/capabilities'
 import { copy, type Locale, type Panel, type SiteCopy } from '../i18n/copy'
 
 type MainLayoutProps = {
@@ -11,6 +12,7 @@ type MainLayoutProps = {
     labels: SiteCopy
     locale: Locale
     onOpenPanel: (panel: Panel) => void
+    capabilitySelection: CapabilitySelection | null
   }>
 }
 
@@ -24,6 +26,7 @@ const sectionIds: Partial<Record<Panel, string>> = {
 export function MainLayout({ page: Page }: MainLayoutProps) {
   const [locale, setLocale] = useState<Locale>('fa')
   const [panel, setPanel] = useState<Panel>('contact')
+  const [capabilitySelection, setCapabilitySelection] = useState<CapabilitySelection | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const labels = copy[locale]
 
@@ -50,9 +53,9 @@ export function MainLayout({ page: Page }: MainLayoutProps) {
   return (
     <>
       <div className="@container mx-auto w-[calc(100%-2*var(--page-gutter))] max-w-(--page-max-width) [--page-gutter:clamp(0.75rem,2.1vw,2rem)] [--page-max-width:1440px] lg:[--page-gutter:max(3.5rem,2.1vw)] lg:[--page-max-width:var(--container-5xl)] xl:[--page-max-width:var(--container-7xl)] 2xl:[--page-max-width:1440px]">
-        <SiteHeader labels={labels} locale={locale} onToggleLocale={toggleLocale} onOpenPanel={openPanel} />
+        <SiteHeader labels={labels} locale={locale} onToggleLocale={toggleLocale} onOpenPanel={openPanel} onSelectService={(id) => setCapabilitySelection({ id })} />
         <main>
-          <Page labels={labels} locale={locale} onOpenPanel={openPanel} />
+          <Page labels={labels} locale={locale} onOpenPanel={openPanel} capabilitySelection={capabilitySelection} />
         </main>
         <ChatWidget labels={labels} onOpenPanel={openPanel} />
 

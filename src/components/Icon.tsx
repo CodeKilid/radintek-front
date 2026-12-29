@@ -13,6 +13,14 @@ const paths = {
   sparkle: <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" />,
   code: <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />,
   search: <><circle cx="10.5" cy="10.5" r="7.5" /><path d="m16 16 5 5" /></>,
+  bag: <path d="M3 7h18l-2 13H5L3 7Zm5 0a4 4 0 0 1 8 0" />,
+  browser: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18" /></>,
+  pen: <><path d="m3 2 14 4 2 7-6 6-7-2L3 2Zm10 17 6-6 3 3-6 6-3-3Z" /><circle cx="12" cy="11" r="2" /></>,
+  chip: <><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" /></>,
+  grid: <path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" />,
+  trend: <path d="m3 17 6-6 4 4 8-8m-6 0h6v6" />,
+  pin: <><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+  dog: <><path d="M5 22v-9l2-7 5-3 6 3 2 6-4 2-3-1-2 5v4M7 6l5 2-2 6-3 1-2-2m10 5 3 4" /><circle cx="15.5" cy="8.5" r=".7" fill="currentColor" /></>,
 }
 
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths }) {

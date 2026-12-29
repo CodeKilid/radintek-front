@@ -157,3 +157,4 @@ export const capabilities = [
 ] as const;
 
 export type CapabilityId = (typeof capabilities)[number]['id']
+export type CapabilitySelection = { id: CapabilityId }

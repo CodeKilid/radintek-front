@@ -118,12 +118,12 @@ export function SiteHeader({ labels, locale, onToggleLocale, onOpenPanel, onSele
           <Icon name="user" className="size-4" />
           {labels.nav.login}
         </button>
-        <button type="button" onClick={() => openPanel('contact')} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#15131d] py-1 ps-1 pe-2.5 text-[11px] font-bold text-white hover:bg-[#2b2345] lg:min-h-12 lg:gap-2.5 lg:ps-2 lg:pe-5 lg:text-sm">
+        <a href="/#project-configurator" onClick={closeNavigation} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#15131d] py-1 ps-1 pe-2.5 text-[11px] font-bold text-white hover:bg-[#2b2345] lg:min-h-12 lg:gap-2.5 lg:ps-2 lg:pe-5 lg:text-sm">
           <span className="grid size-6 place-items-center rounded-full bg-brand ring-1 ring-white/15 lg:size-8">
             <Icon name="up" className="size-3 rtl:-scale-x-100" />
           </span>
           {labels.start}
-        </button>
+        </a>
       </div>
     </header>
   )

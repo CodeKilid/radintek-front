@@ -20,7 +20,7 @@ const paths = {
   grid: <path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" />,
   trend: <path d="m3 17 6-6 4 4 8-8m-6 0h6v6" />,
   pin: <><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
-  dog: <><path d="M5 22v-9l2-7 5-3 6 3 2 6-4 2-3-1-2 5v4M7 6l5 2-2 6-3 1-2-2m10 5 3 4" /><circle cx="15.5" cy="8.5" r=".7" fill="currentColor" /></>,
+  building: <path d="M3 21h18M5 21V6l8-3v18m0-12h6v12M8 9h2m-2 4h2m-2 4h2m6-4h1m-1 4h1" />,
 }
 
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths }) {

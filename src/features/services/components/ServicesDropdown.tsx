@@ -10,16 +10,15 @@ const serviceCards = [
   { icon: 'chip', capability: 'ai', fa: ['هوش مصنوعی و چت‌بات', 'دستیار هوشمند و اتوماسیون'], en: ['AI and chatbots', 'Intelligent assistants and automation'] },
   { icon: 'grid', capability: 'software', fa: ['سیستم مدیریت ERP', 'انبار، پرسنل، حقوق و گزارش'], en: ['ERP systems', 'Inventory, staff, payroll, and reporting'] },
   { icon: 'trend', capability: 'seo', fa: ['سئو سایت', 'سئوی فنی و محتوایی'], en: ['Website SEO', 'Technical and content SEO'] },
-  { icon: 'pin', capability: 'web', fa: ['طراحی سایت در تهران', 'جلسه‌ی حضوری و پشتیبانی نزدیک'], en: ['Web design in Tehran', 'In-person meetings and local support'] },
+  { icon: 'pin', capability: 'web', fa: ['طراحی سایت در مازندران', 'جلسه‌ی حضوری و پشتیبانی نزدیک'], en: ['Web design in Mazandaran', 'In-person meetings and local support'] },
 ] as const
 
 const dropdownCopy = {
   fa: {
     more: 'بیشتر',
     all: 'همه‌ی خدمات',
-    dogi: 'دوگی',
-    dogiDescription: 'اکوسیستم هوشمند حیوانات خانگی',
-    winsDescription: 'برنامه‌ی ۴۰ روزه‌ی رشد شخصی',
+    product: 'مشاورینو',
+    productDescription: 'مدیریت فایل‌های ملک و درخواست‌های مشتریان',
     estimateLabel: 'پروژه‌ات رو بگو',
     estimate: 'برآورد هزینه‌ی رایگان',
     estimateDetails: 'جلسه‌ی ۳۰ دقیقه‌ای · بدون تعهد',
@@ -27,9 +26,8 @@ const dropdownCopy = {
   en: {
     more: 'More',
     all: 'All services',
-    dogi: 'Dogi',
-    dogiDescription: 'A smart ecosystem for pets',
-    winsDescription: 'A 40-day personal growth program',
+    product: 'Moshaverino',
+    productDescription: 'Manage property listings and client inquiries',
     estimateLabel: 'Tell us about your project',
     estimate: 'Get a free estimate',
     estimateDetails: '30-minute call · No commitment',
@@ -37,7 +35,6 @@ const dropdownCopy = {
 }
 
 const arrowClass = 'size-3 shrink-0 rtl:-scale-x-100'
-const productClass = 'flex min-h-[76px] items-center gap-3 rounded-[20px] border border-white/85 bg-white/35 p-2.5'
 
 type ServicesDropdownProps = {
   locale: Locale
@@ -70,26 +67,15 @@ export function ServicesDropdown({ locale, open, onSelectService, onOpenPanel }:
 
       <div className="grid content-start gap-2.5">
         <p lang="en" className="px-1 pt-1.5 font-mono text-[10px] tracking-[.13em] text-[#5b43e6]">OUR PRODUCTS</p>
-        <ul className="grid gap-2 sm:max-lg:grid-cols-2">
-          <li className={productClass}>
-            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ff561f] text-white shadow-[0_8px_12px_-5px_#3d231e55]">
-              <Icon name="dog" className="size-7" />
-            </span>
-            <div>
-              <p className="text-sm font-extrabold">{text.dogi}</p>
-              <p className="mt-1 text-xs text-muted">{text.dogiDescription}</p>
-            </div>
-          </li>
-          <li className={productClass}>
-            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#4d8b73] to-[#0c2119] text-white shadow-[0_8px_12px_-5px_#14251e66]">
-              <span className="grid size-8 place-items-center rounded-full border border-dashed border-white/70 font-mono text-xs font-bold">40</span>
-            </span>
-            <div>
-              <p className="text-sm font-extrabold"><bdi lang="en" dir="ltr">40 Wins</bdi></p>
-              <p className="mt-1 text-xs text-muted">{text.winsDescription}</p>
-            </div>
-          </li>
-        </ul>
+        <div className="flex min-h-[76px] items-center gap-3 rounded-[20px] border border-white/85 bg-white/35 p-2.5">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-card">
+            <Icon name="building" className="size-6" />
+          </span>
+          <div>
+            <p className="text-sm font-extrabold">{text.product}</p>
+            <p className="mt-1 text-xs text-muted">{text.productDescription}</p>
+          </div>
+        </div>
         <button type="button" onClick={() => onOpenPanel('contact')} className="grid min-h-[124px] content-center gap-2 rounded-[20px] border border-white/45 bg-linear-to-br from-[#7b69ed] to-[#7260db] p-4 text-start text-white shadow-[0_14px_23px_-10px_#6249c9b3] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6550ea]">
           <span className="text-xs text-white/90">{text.estimateLabel}</span>
           <span className="inline-flex items-center gap-1.5 text-base font-extrabold">{text.estimate}<Icon name="arrow" className={arrowClass} /></span>

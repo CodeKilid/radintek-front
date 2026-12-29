@@ -5,7 +5,7 @@ import { ServicesDropdown } from '../features/services/components/ServicesDropdo
 import type { CapabilityId } from '../features/services/data/capabilities'
 import { Icon } from './Icon'
 
-const navigation = ['work', 'services', 'articles', 'contact', 'login'] as const
+const navigation = ['work', 'services', 'contact', 'login'] as const
 const utilityButton = 'min-h-10 items-center justify-center gap-1.5 rounded-full border border-white/80 px-2 text-xs font-semibold text-ink min-[375px]:gap-2 min-[375px]:px-2.5 lg:min-h-12 lg:px-3.5 lg:text-sm'
 const navButton = 'relative inline-flex min-h-10 items-center justify-between gap-1 whitespace-nowrap rounded-lg text-sm font-medium text-ink/80 hover:text-brand max-lg:px-3 max-lg:hover:bg-canvas'
 

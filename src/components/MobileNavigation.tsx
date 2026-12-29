@@ -6,7 +6,6 @@ const navigation = [
   { id: 'home', icon: 'home', section: 'intro' },
   { id: 'services', icon: 'appGrid', section: 'services' },
   { id: 'work', icon: 'briefcase', section: 'selected-works' },
-  { id: 'articles', icon: 'article', section: null },
   { id: 'contact', icon: 'message', section: 'project-configurator' },
 ] as const
 
@@ -74,10 +73,8 @@ export function MobileNavigation({ labels, locale, isHome, onOpenPanel }: {
         const className = 'inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full text-[#8b8791] transition-colors hover:bg-[#f5f3f8] hover:text-ink aria-[current=location]:bg-[#f3f1f6] aria-[current=location]:text-ink motion-reduce:transition-none'
         const content = <><Icon name={item.icon} className="size-[21px]" /><span className="sr-only">{label}</span></>
 
-        return item.section ? (
+        return (
           <a key={item.id} href={`${isHome ? '' : '/'}#${item.section}`} aria-current={isHome && activeSection === item.section ? 'location' : undefined} title={label} className={className} onClick={event => navigate(event, item)}>{content}</a>
-        ) : (
-          <button key={item.id} type="button" aria-haspopup="dialog" title={label} className={className} onClick={() => onOpenPanel(item.id)}>{content}</button>
         )
       })}
     </nav>

@@ -16,7 +16,7 @@ type HomePageProps = {
 export function HomePage({ labels, locale, onOpenPanel, capabilitySelection }: HomePageProps) {
   return (
     <>
-      <Hero labels={labels} onOpenPanel={onOpenPanel} />
+      <Hero labels={labels} locale={locale} onOpenPanel={onOpenPanel} />
       <SelectedWorks locale={locale} onContact={() => onOpenPanel('contact')} />
       <Services locale={locale} selection={capabilitySelection} onStartProject={() => onOpenPanel('contact')} />
       <TeamSpotlight locale={locale} />

@@ -1,4 +1,4 @@
-import type { Panel, SiteCopy } from '../../../app/i18n/copy'
+import type { Locale, Panel, SiteCopy } from '../../../app/i18n/copy'
 import { HeroArtwork } from './HeroArtwork'
 import { Icon } from '../../../components/Icon'
 import { StudioStack } from './StudioStack'
@@ -6,7 +6,7 @@ import { ProcessTimeline } from './ProcessTimeline'
 
 const headlineAccent = 'bg-linear-to-bl from-[#9275fb] to-[#5336db] bg-clip-text text-transparent'
 
-export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (panel: Panel) => void }) {
+export function Hero({ labels, locale, onOpenPanel }: { labels: SiteCopy; locale: Locale; onOpenPanel: (panel: Panel) => void }) {
   return (
     <>
       <section id="intro" aria-labelledby="hero-title" className="scroll-mt-25 flex flex-col items-center pb-8 pt-8 text-center sm:pt-9 xl:pt-10 2xl:pt-12 xl:[@media(max-height:900px)]:pb-2 xl:[@media(780px<height<=900px)]:pt-5 xl:[@media(max-height:780px)]:pt-2">
@@ -42,7 +42,7 @@ export function Hero({ labels, onOpenPanel }: { labels: SiteCopy; onOpenPanel: (
 
         <HeroArtwork />
       </section>
-      <StudioStack />
+      <StudioStack locale={locale} />
       <ProcessTimeline labels={labels.process} />
     </>
   )

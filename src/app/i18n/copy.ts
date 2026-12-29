@@ -39,6 +39,7 @@ export const copy = {
       ],
     },
     nav: {
+      home: "خانه",
       work: "نمونه‌کارها",
       services: "خدمات",
       team: "تیم ما",
@@ -92,6 +93,7 @@ export const copy = {
       ],
     },
     nav: {
+      home: "Home",
       work: "Our work",
       services: "Services",
       team: "Our team",

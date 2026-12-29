@@ -30,25 +30,13 @@ export function SiteHeader({ labels, locale, onToggleLocale, onOpenPanel }: Site
       </nav>
 
       <div className="relative flex shrink-0 items-center gap-1 min-[375px]:gap-1.5 lg:gap-2.5">
-        <details className="relative lg:hidden">
-          <summary className={`${utilityButton} inline-flex bg-white/40 hover:bg-white/70`} aria-label={labels.menu}><Icon name="menu" className="size-4" /></summary>
-          <nav aria-label={labels.menu} className="absolute end-0 top-full mt-2 grid w-36 gap-1 rounded-2xl border border-white/80 bg-white/85 p-2 shadow-card backdrop-blur-xl">
-            {[...navigation, 'login' as const].map((panel) => (
-              <button key={panel} type="button" className="rounded-lg px-3 py-1.5 text-start text-xs hover:bg-canvas" onClick={(event) => {
-                event.currentTarget.closest('details')?.removeAttribute('open')
-                onOpenPanel(panel)
-              }}>{labels.nav[panel]}</button>
-            ))}
-          </nav>
-        </details>
-
         <button type="button" onClick={onToggleLocale} aria-label={labels.language} className={`${utilityButton} inline-flex bg-white/15 hover:bg-white/60`}>
           <Icon name="globe" className="size-3 lg:size-3.5" />
           <span lang={locale === 'fa' ? 'en' : 'fa'}>{locale === 'fa' ? 'EN' : 'فا'}</span>
         </button>
-        <button type="button" onClick={() => onOpenPanel('login')} className={`${utilityButton} hidden bg-white/95 hover:bg-white lg:inline-flex`}>
+        <button type="button" onClick={() => onOpenPanel('login')} aria-label={labels.nav.login} className={`${utilityButton} inline-flex bg-white/95 hover:bg-white`}>
           <Icon name="user" className="size-4" />
-          {labels.nav.login}
+          <span className="hidden lg:inline">{labels.nav.login}</span>
         </button>
         <button type="button" onClick={() => onOpenPanel('contact')} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#15131d] py-1 ps-1 pe-2.5 text-[11px] font-bold text-white hover:bg-[#2b2345] lg:min-h-12 lg:gap-2.5 lg:ps-2 lg:pe-5 lg:text-sm">
           <span className="grid size-6 place-items-center rounded-full bg-brand ring-1 ring-white/15 lg:size-8">

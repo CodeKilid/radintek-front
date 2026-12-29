@@ -1,15 +1,19 @@
-import { capabilities } from '../data/capabilities'
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { capabilities, type CapabilitySelection } from '../data/capabilities'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "../../../app/i18n/copy";
 import { Icon } from "../../../components/Icon";
 import { CapabilityArtwork } from "./CapabilityArtwork";
 
+const mobileLayout = "(max-width: 768px)";
+
 export function Services({
   locale,
   onStartProject,
+  selection,
 }: {
   locale: Locale;
   onStartProject: () => void;
+  selection: CapabilitySelection | null;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const navigationRef = useRef<HTMLElement>(null);
@@ -21,7 +25,7 @@ export function Services({
   const isPersian = locale === "fa";
 
   useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const mobileQuery = window.matchMedia(mobileLayout);
     let frame = 0;
     let stopDesktopTracking: (() => void) | undefined;
     function updateActiveSkill() {
@@ -78,8 +82,8 @@ export function Services({
     if (panelRef.current) panelRef.current.scrollTop = 0;
   }, [activeIndex]);
 
-  function scrollToSkill(index: number) {
-    if (window.matchMedia("(max-width: 767px)").matches) {
+  const scrollToSkill = useCallback((index: number) => {
+    if (window.matchMedia(mobileLayout).matches) {
       setActiveIndex(index);
       return;
     }
@@ -91,7 +95,23 @@ export function Services({
       top: track.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top) + travel * index / (capabilities.length - 1),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
-  }
+  }, []);
+
+  useEffect(() => {
+    if (!selection) return;
+    const frame = requestAnimationFrame(() => {
+      const index = capabilities.findIndex(capability => capability.id === selection.id);
+      if (index < 0) return;
+      navigationRef.current?.querySelectorAll('button')[index]?.focus({ preventScroll: true });
+      scrollToSkill(index);
+      if (window.matchMedia(mobileLayout).matches) {
+        trackRef.current?.closest('section')?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selection, scrollToSkill]);
 
   function handleNavigationKey(event: KeyboardEvent<HTMLElement>) {
     const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
